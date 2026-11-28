@@ -21,7 +21,9 @@ Equations per stage j (component i): material balance, equilibrium ln(y_i/x_i) =
 phi_V,i(y) (the property method of the feed stream, see `StageThermo`) and energy balance. The condenser has its
 material balance, equilibrium of the incipient vapor and sum y = 1 (bubble point); the reboiler replaces the energy
 balance by its specification. One specification per side: condenser (reflux_ratio, distillate_flow, condenser_duty, distillate_fraction,
-distillate_recovery) and reboiler (bottoms_flow, boilup_ratio, reboiler_duty, bottoms_recovery); the unspecified duties are explicit outputs of the energy balances.
+distillate_recovery) and reboiler (bottoms_flow, boilup_ratio, reboiler_duty, bottoms_recovery); a stage temperature
+(``stage_temperature=(stage, T)``, any stage, 1 = condenser) takes the condenser side for stage 1, the reboiler side for the
+last stage and the free side for a tray; the unspecified duties are explicit outputs of the energy balances.
 The pairs D + B and Qc + Qr are rejected (the first fixes one split twice, the second is ill-posed). If plain Newton
 fails, a continuation from reflux ratio + bottoms flow to the requested values is tried.
 
@@ -102,7 +104,8 @@ class RigorousColumn:
                  bottoms_flow: float | None = None, boilup_ratio: float | None = None,
                  reboiler_duty: float | None = None,
                  distillate_fraction: tuple[str, float] | None = None, distillate_recovery: tuple[str, float] | None = None,
-                 bottoms_recovery: tuple[str, float] | None = None, fraction_basis: str = 'mole',
+                 bottoms_recovery: tuple[str, float] | None = None, stage_temperature: tuple[int, float] | None = None,
+                 fraction_basis: str = 'mole',
                  pressure_drop: float = 0.0, condenser: str = 'total',
                  efficiency: float = 1.0, solver: str = 'naphtali_sandholm', tol: float = 1e-10,
                  max_iter: int = 200, h_ig_correction=None, initial_guess: dict | None = None):
@@ -139,6 +142,27 @@ class RigorousColumn:
                      bottoms_recovery=bottoms_recovery, bottoms_flow=bottoms_flow, boilup_ratio=boilup_ratio, reboiler_duty=reboiler_duty)
         cond = [k for k in self._COND if given[k] is not None]
         reb = [k for k in self._REB if given[k] is not None]
+        self.stage_T = None                       # 0-based stage of a temperature specification
+        if stage_temperature is not None:
+            try:
+                st, Tv = stage_temperature
+                st, Tv = int(st), float(Tv)
+            except (TypeError, ValueError):
+                raise ValueError("stage_temperature must be (stage number, temperature [K])") from None
+            if not 1 <= st <= n_stages:
+                raise ValueError(f"stage_temperature: stage must be between 1 and {n_stages}")
+            self.stage_T = st - 1
+            given['stage_temperature'] = Tv
+            # stage 1 (condenser) is a condenser-side specification, the last stage a reboiler-side one, and a tray
+            # takes the side that is still free
+            if st == 1:
+                cond.append('stage_temperature')
+            elif st == n_stages:
+                reb.append('stage_temperature')
+            elif not cond:
+                cond.append('stage_temperature')
+            else:
+                reb.append('stage_temperature')
         if len(cond) != 1 or len(reb) != 1:
             raise ValueError("give exactly one condenser specification "
                              f"({', '.join(self._COND)}) and one reboiler specification ({', '.join(self._REB)})")
@@ -183,6 +207,16 @@ class RigorousColumn:
         for kind, val in (self.spec_c, self.spec_r):
             if kind in ('distillate_flow', 'bottoms_flow') and not val < self.F:
                 raise ValueError(f"{kind} must be smaller than the feed flow")
+        if 'stage_temperature' in (self.spec_c[0], self.spec_r[0]):
+            Tv = self.spec_c[1] if self.spec_c[0] == 'stage_temperature' else self.spec_r[1]
+            Tb = sorted(float(self.th.eng.bubble_T(self.P_top, e).T) for e in np.eye(self.C))
+            if not Tb[0] < Tv < Tb[-1]:
+                raise ValueError(f"stage_temperature {Tv:g} K is outside the pure-component boiling points at "
+                                 f"{self.P_top:g} bar ({Tb[0]:.2f} to {Tb[-1]:.2f} K)")
+            if min(Tv - Tb[0], Tb[-1] - Tv) < 0.05:
+                warnings.warn("stage_temperature is within 0.05 K of a pure-component boiling point: the temperature "
+                              "barely changes with composition there and the specification is ill-conditioned",
+                              RuntimeWarning)
         zf = np.asarray(feed.z, float)
         kc, vc = self.spec_c
         kr, vr = self.spec_r
@@ -204,6 +238,7 @@ class RigorousColumn:
         self.f[jf] = self.F * np.asarray(feed.z, float)
         self.fH[jf] = self.F * self._feed_enthalpy(feed)
         self.feed = feed
+        self.Ts = 10.0                           # temperature scale of a temperature specification [K]
         self.hs = 3.0e4                          # energy scale [J/mol] (order of a latent heat)
 
     def _feed_enthalpy(self, feed) -> float:
@@ -287,6 +322,8 @@ class RigorousColumn:
                     F[j, 2 * C] = (V[j] - val * L[j]) / Fs
                 elif kind == 'bottoms_recovery':
                     F[j, 2 * C] = (l[j, self.ir] - val * self.f[:, self.ir].sum()) / Fs
+                elif kind == 'stage_temperature':
+                    F[j, 2 * C] = (T[self.stage_T] - val) / self.Ts
                 else:                             # reboiler_duty [kW]
                     Qr = L[j] * hL[j] + V[j] * hV[j] - L[j - 1] * hL[j - 1] - self.fH[j]
                     F[j, 2 * C] = (Qr - val * 1000.0) / Es
@@ -299,6 +336,8 @@ class RigorousColumn:
             g = l[0, self.ic] / L[0] - val
         elif kind == 'distillate_recovery':
             g = (phi * l[0, self.ic] - val * self.f[:, self.ic].sum()) / Fs
+        elif kind == 'stage_temperature':
+            g = (T[self.stage_T] - val) / self.Ts
         else:                                     # condenser_duty [kW]
             g = ((V[1] * hV[1] - L[0] * hL[0]) - val * 1000.0) / Es
         return np.append(F.ravel(), g)
@@ -335,6 +374,15 @@ class RigorousColumn:
         dphi = 1e-7
         up[n] += dphi
         J[:, n] = (self._residual(up, th) - F0) / dphi
+        # a temperature specification is linear in the stage temperature: its row is known exactly
+        cT = self.stage_T * nb + 2 * C if self.stage_T is not None else None
+        if self.spec_c[0] == 'stage_temperature':
+            J[n, :] = 0.0
+            J[n, cT] = 1.0 / self.Ts
+        if self.spec_r[0] == 'stage_temperature':
+            rr = (N - 1) * nb + 2 * C
+            J[rr, :] = 0.0
+            J[rr, cT] = 1.0 / self.Ts
         return J
 
     # ------------------------------------------------------------------------------------------------------------
@@ -432,6 +480,8 @@ class RigorousColumn:
             return phi * L[0]
         if kind == 'distillate_fraction':
             return np.exp(lnl[0, self.ic]) / L[0]
+        if kind == 'stage_temperature':
+            return T[self.stage_T]
         if kind == 'distillate_recovery':
             return phi * np.exp(lnl[0, self.ic]) / self.f[:, self.ic].sum()
         if kind == 'bottoms_recovery':

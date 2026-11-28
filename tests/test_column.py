@@ -281,6 +281,9 @@ def test_more_reflux_improves_purity_and_costs_energy(database, dwsim_method):
     (dict(distillate_recovery=('benzene', 1.0), bottoms_flow=50.0), ValueError),              # recovery must be < 1
     (dict(distillate_recovery=('benzene', 0.95), reflux_ratio=3.0, boilup_ratio=2.0, bottoms_flow=50.0), ValueError),
     (dict(bottoms_recovery=('toluene', 0.95), reboiler_duty=3500.0, reflux_ratio=3.0), ValueError),  # two reboiler specs
+    (dict(stage_temperature=(31, 360.0), bottoms_flow=50.0), ValueError),           # stage out of range
+    (dict(stage_temperature=(1, 353.5), reflux_ratio=3.0, bottoms_flow=50.0), ValueError),  # two condenser specs
+    (dict(stage_temperature=(10, 369.0), reflux_ratio=3.0, bottoms_flow=50.0), ValueError),  # no free side for a tray
 ])
 def test_unsupported_and_invalid_options(kwargs, exc):
     with pytest.raises(exc):
@@ -499,3 +502,47 @@ def test_benzene_recovery_with_boilup_ratio_is_solved(feed, boilup):
     assert r.Qc_kW == pytest.approx(case['condenser_kW'], abs=0.05)
     assert r.Qr_kW == pytest.approx(case['reboiler_kW'], abs=0.05)
     assert abs(r.energy_balance_error_kW) < 1e-4
+
+
+@pytest.mark.parametrize('fname, kw, key', [
+    ('rigorous_column_tcond3535_b50.json', dict(stage_temperature=(1, 353.5), bottoms_flow=50.0), 'condenser'),
+    ('rigorous_column_treb3825_r3.json', dict(stage_temperature=(30, 382.5), reflux_ratio=3.0), 'reboiler'),
+])
+def test_stage_temperature_against_dwsim(feed, fname, kw, key):
+    """DWSIM runs with the temperature of the condenser (353.5 K, B = 50) and of the reboiler (382.5 K, R = 3) specified.
+    Observed: T 1.3-1.7 mK, L 7e-5 to 8e-5, V 1.1e-4 to 1.2e-4, x 2e-5 to 6e-5, y 3e-5 to 4e-5, Qc 2e-5 to 5e-5,
+    Qr 1e-5 to 1e-4; R = 2.1114 (DWSIM) and 2.1113, B = 51.4626 and 51.4626."""
+    d = json.loads((HERE / fname).read_text())
+    p = d['profile']
+    r = RigorousColumn(30, 15, P0, **kw).solve(feed)
+    st, Tv = kw['stage_temperature']
+    assert r.converged and r.iterations <= 20
+    assert r.T[st - 1] == pytest.approx(Tv, abs=1e-8)
+    assert np.abs(r.T - np.array(p['T_K'])).max() < 0.005
+    L, V = np.array(p['L_mol_s']), np.array(p['V_mol_s'])
+    assert np.abs(r.L / L - 1).max() < 3e-4 and np.abs(r.V[1:] / V[1:] - 1).max() < 3e-4
+    assert np.abs(r.x[:, 0] - p['x_benzene']).max() < 2e-4 and np.abs(r.y[:, 0] - p['y_benzene']).max() < 2e-4
+    assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
+    assert r.Qr_kW == pytest.approx(d['duties']['reboiler_kW'], rel=2e-4)
+    assert r.B == pytest.approx(d['products']['bottoms_mol_s'], abs=2e-3)
+
+
+@pytest.mark.parametrize('kw', [
+    dict(stage_temperature=(10, 369.0), bottoms_flow=50.0),             # a tray takes the condenser side
+    dict(stage_temperature=(10, 369.0), reflux_ratio=3.0),              # ... or the reboiler side
+    dict(stage_temperature=(20, 372.0), boilup_ratio=2.5),
+    dict(stage_temperature=(10, 369.0), reboiler_duty=3500.0),
+])
+def test_tray_temperature_specification(feed, kw):
+    r = RigorousColumn(30, 15, P0, **kw).solve(feed)
+    st, Tv = kw['stage_temperature']
+    assert r.converged
+    assert r.T[st - 1] == pytest.approx(Tv, abs=1e-8)
+    assert abs(r.D + r.B - 100.0) < 1e-6 and abs(r.energy_balance_error_kW) < 1e-4
+
+
+def test_stage_temperature_outside_the_boiling_range_is_rejected(feed):
+    with pytest.raises(ValueError, match='outside the pure-component boiling points'):
+        RigorousColumn(30, 15, P0, stage_temperature=(1, 340.0), bottoms_flow=50.0).solve(feed)
+    with pytest.raises(ValueError, match='outside the pure-component boiling points'):
+        RigorousColumn(30, 15, P0, stage_temperature=(30, 390.0), reflux_ratio=3.0).solve(feed)
