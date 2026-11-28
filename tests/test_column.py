@@ -275,6 +275,9 @@ def test_more_reflux_improves_purity_and_costs_energy(database, dwsim_method):
     (dict(reflux_ratio=3.0, distillate_flow=50.0, bottoms_flow=50.0), ValueError),  # two condenser specifications
     (dict(reflux_ratio=3.0, bottoms_flow=50.0, boilup_ratio=2.0), ValueError),      # two reboiler specifications
     (dict(bottoms_flow=50.0), ValueError),                                          # no condenser specification
+    (dict(distillate_fraction=('benzene', 1.2), bottoms_flow=50.0), ValueError),   # fraction outside (0, 1)
+    (dict(distillate_fraction=('benzene', 0.98), distillate_flow=50.0, bottoms_flow=40.0), ValueError),
+    (dict(distillate_fraction=('benzene', 0.98), bottoms_flow=50.0, fraction_basis='mass'), NotImplementedError),
 ])
 def test_unsupported_and_invalid_options(kwargs, exc):
     with pytest.raises(exc):
@@ -404,3 +407,43 @@ def test_distillate_flow_specification_against_dwsim(feed):
     assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
     assert r.Qr_kW == pytest.approx(d['duties']['reboiler_kW'], rel=2e-4)
     assert r.B == pytest.approx(55.0, abs=1e-6)
+
+
+def test_distillate_fraction_against_dwsim(feed):
+    """DWSIM run with benzene mole fraction 0.98 in the distillate and B = 50 mol/s: DWSIM finds R = 2.2054 (110.27 /
+    50) and thermo-sim 2.2053. This also fixes the DWSIM definition (mole fraction of the component in the distillate).
+    Observed: T 1.1 mK, L 8.9e-5, V 1.4e-4, x 2.1e-5, y 3.0e-5, Qc +1.5e-5, Qr -1.1e-4, reflux -0.005 mol/s."""
+    d = json.loads((HERE / 'rigorous_column_xd098_b50.json').read_text())
+    p = d['profile']
+    r = RigorousColumn(30, 15, P0, distillate_fraction=('benzene', 0.98), bottoms_flow=50.0).solve(feed)
+    assert r.converged and r.iterations <= 20
+    assert r.x[0, 0] == pytest.approx(0.98, abs=1e-9)
+    assert np.abs(r.T - np.array(p['T_K'])).max() < 0.005
+    L, V = np.array(p['L_mol_s']), np.array(p['V_mol_s'])
+    assert np.abs(r.L / L - 1).max() < 3e-4 and np.abs(r.V[1:] / V[1:] - 1).max() < 4e-4
+    assert np.abs(r.x[:, 0] - p['x_benzene']).max() < 1e-4 and np.abs(r.y[:, 0] - p['y_benzene']).max() < 1e-4
+    assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
+    assert r.Qr_kW == pytest.approx(d['duties']['reboiler_kW'], rel=3e-4)
+    assert r.L[0] == pytest.approx(110.27, abs=0.02)
+
+
+@pytest.mark.parametrize('kw', [
+    dict(distillate_fraction=('benzene', 0.98), boilup_ratio=2.0),
+    dict(distillate_fraction=('benzene', 0.99), reboiler_duty=3500.0),
+    dict(distillate_fraction=('toluene', 0.02), bottoms_flow=50.0),           # same spec through the other component
+])
+def test_distillate_fraction_other_pairings(feed, kw):
+    r = RigorousColumn(30, 15, P0, **kw).solve(feed)
+    comp, val = kw['distillate_fraction']
+    i = list(r.names).index(comp)
+    assert r.converged
+    assert r.x[0, i] == pytest.approx(val, abs=1e-9)
+    assert abs(r.D + r.B - 100.0) < 1e-6 and abs(r.energy_balance_error_kW) < 1e-4
+
+
+def test_unreachable_distillate_fraction_is_rejected(feed):
+    """B = 45 leaves D = 55 and only 50 mol/s of benzene: x_D cannot exceed 50 / 55."""
+    with pytest.raises(ValueError, match='cannot be reached'):
+        RigorousColumn(30, 15, P0, distillate_fraction=('benzene', 0.95), bottoms_flow=45.0).solve(feed)
+    with pytest.raises(ValueError, match='not in the feed'):
+        RigorousColumn(30, 15, P0, distillate_fraction=('water', 0.5), bottoms_flow=50.0).solve(feed)
