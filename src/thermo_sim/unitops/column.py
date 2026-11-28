@@ -134,6 +134,7 @@ class RigorousColumn:
         self.spec_r = (reb[0], float(given[reb[0]]))
         self.tol = float(tol)
         self.max_iter = int(max_iter)
+        self.damping_floor = 0.25
         self.h_ig_correction = h_ig_correction
         self.initial_guess = initial_guess
 
@@ -383,46 +384,70 @@ class RigorousColumn:
             return V[N - 1] / L[N - 1]
         return (L[N - 1] * hL[N - 1] + V[N - 1] * hV[N - 1] - L[N - 2] * hL[N - 2] - self.fH[N - 1]) / 1000.0
 
-    def _homotopy(self, steps: int = 10):
-        """Fallback when plain Newton fails: solve an easy column (reflux ratio + bottoms flow from the initial
-        estimate), then move the two specifications linearly to their targets, warm starting each step."""
+    def _homotopy(self):
+        """Fallback when plain Newton fails: solve an easy column (reflux ratio + bottoms flow), then move the two
+        specifications linearly to their requested values with an adaptive step (halved when a step fails, doubled
+        when it succeeds), warm starting each step. Intermediate steps use a loose tolerance (1e-6, about what DWSIM
+        uses); the last one uses the requested tolerance."""
         target_c, target_r = self.spec_c, self.spec_r
         try:
             u = self._initial()
             n = self.N * (2 * self.C + 1)
             R0 = (1.0 - u[-1]) / u[-1]
             Bm = float(np.exp(u[:n].reshape(self.N, -1)[self.N - 1, :self.C]).sum())
+            if target_r[0] == 'boilup_ratio':
+                # constant molar overflow: D = F (BR + beta) / (R + 1 + BR) with R = target reflux when it is given
+                beta = float(self.feed.V_frac)
+                Rt = target_c[1] if target_c[0] == 'reflux_ratio' else R0
+                Dm = self.F * (target_r[1] + beta) / (Rt + 1.0 + target_r[1])
+                if 0.0 < Dm < self.F:
+                    Bm = self.F - Dm
             self.spec_c, self.spec_r = ('reflux_ratio', R0), ('bottoms_flow', Bm)
             u, th, nF, it, ok = self._newton(u, quiet=True)
             if not ok:
                 return None
             c0 = self._spec_value(u, th, target_c[0])
             r0 = self._spec_value(u, th, target_r[0])
-            for k in range(1, steps + 1):
-                a = k / steps
-                self.spec_c = (target_c[0], c0 + a * (target_c[1] - c0))
-                self.spec_r = (target_r[0], r0 + a * (target_r[1] - r0))
-                u, th, nF, it2, ok = self._newton(u, quiet=True)
+            a, da = 0.0, 0.5
+            while a < 1.0 - 1e-12:
+                an = min(1.0, a + da)
+                self.spec_c = (target_c[0], c0 + an * (target_c[1] - c0))
+                self.spec_r = (target_r[0], r0 + an * (target_r[1] - r0))
+                un, thn, nFn, it2, ok = self._newton(u, quiet=True, tol=self.tol if an >= 1.0 else 1e-6)
                 it += it2
-                if not ok:
-                    return None
+                if ok:
+                    u, th, nF, a = un, thn, nFn, an
+                    da = min(1.0, 2.0 * da)
+                else:
+                    da *= 0.5
+                    if da < 1.0 / 64.0:
+                        return None
             return u, th, nF, it, True
         except Exception:
             return None
         finally:
             self.spec_c, self.spec_r = target_c, target_r
 
-    def _newton(self, u, quiet: bool = False):
+    def _newton(self, u, quiet: bool = False, tol: float | None = None):
+        """Damped Newton. The step is first limited (logs of flows <= 2, T <= 15 K, distillate fraction inside (0, 1)).
+        Then a backtracking line search on ||F||^2 runs down to a damping floor (Perry's, Sec. 13: factors much below
+        0.25 slow or prevent convergence); when no step above the floor reduces the residual, the floor step is
+        accepted anyway as long as the residual does not blow up (non-monotone), and the best point seen is kept. The
+        iteration stops when the best residual has not improved for ``stall`` iterations."""
         N, C = self.N, self.C
+        tol = self.tol if tol is None else tol
         nb = 2 * C + 1
         n = N * nb
         th = self._thermo_all(u)
         F0 = self._residual(u, th)
+        best = (float(np.max(np.abs(F0))), u, th)
+        since_best = 0
+        stall = 8
         it = 0
         converged = False
         for it in range(1, self.max_iter + 1):
             nF = np.max(np.abs(F0))
-            if nF < self.tol:
+            if nF < tol:
                 converged = True
                 it -= 1
                 break
@@ -432,7 +457,6 @@ class RigorousColumn:
             except np.linalg.LinAlgError:
                 du = np.linalg.lstsq(J, -F0, rcond=None)[0]
             D = du[:n].reshape(N, nb)
-            # step limits: logs of flows, temperatures, distillate fraction (kept inside (0, 1))
             s = 1.0
             dphi = du[n]
             if dphi > 0.0:
@@ -441,15 +465,16 @@ class RigorousColumn:
                 s = min(s, 0.9 * u[n] / -dphi)
             if abs(dphi) > 0.25:
                 s = min(s, 0.25 / abs(dphi))
-            lim_log = np.max(np.abs(D[:, :2 * C]))
-            lim_T = np.max(np.abs(D[:, 2 * C]))
-            if lim_log > 2.0:
-                s = min(s, 2.0 / lim_log)
-            if lim_T > 15.0:
-                s = min(s, 15.0 / lim_T)
+            # per-variable limits instead of one global scale: a trace flow that asks for a huge change in its log must
+            # not shrink the step of the other variables (ln flows within +-3, T within +-15 K)
+            du = du.copy()
+            Dv = du[:n].reshape(N, nb)
+            Dv[:, :2 * C] = np.clip(Dv[:, :2 * C], -3.0, 3.0)
+            Dv[:, 2 * C] = np.clip(Dv[:, 2 * C], -15.0, 15.0)
+            s_floor = self.damping_floor * s
             f0 = float(F0 @ F0)
             ok = False
-            for _ in range(30):
+            while True:
                 un = u + s * du
                 try:
                     thn = self._thermo_all(un)
@@ -460,18 +485,34 @@ class RigorousColumn:
                 if np.isfinite(fn) and fn < f0 * (1.0 - 1e-4 * s) + 1e-300:
                     ok = True
                     break
-                s *= 0.5
+                if s <= s_floor * 1.0000001:
+                    break
+                s = max(0.5 * s, s_floor)
             if not ok:
-                if not quiet:
-                    warnings.warn("column line search failed: the Newton step does not reduce the residual",
-                                  RuntimeWarning)
-                break
+                # non-monotone acceptance of the floor step, unless the residual would blow up
+                if not (np.isfinite(fn) and fn < 100.0 * f0):
+                    if not quiet:
+                        warnings.warn("column line search failed: the Newton step does not reduce the residual",
+                                      RuntimeWarning)
+                    break
             u, th, F0 = un, thn, Fn
+            nFn = float(np.max(np.abs(F0)))
+            if nFn < 0.9 * best[0]:
+                best = (nFn, u, th)
+                since_best = 0
+            else:
+                since_best += 1
+                if since_best >= stall:
+                    if not quiet:
+                        warnings.warn("column Newton stalled: the residual stopped decreasing", RuntimeWarning)
+                    break
         else:
             it = self.max_iter
         nF = float(np.max(np.abs(F0)))
-        if not converged and nF < self.tol:
+        if not converged and nF < tol:
             converged = True
+        if not converged and best[0] < nF:
+            nF, u, th = best
         return u, th, nF, it, converged
 
     # ------------------------------------------------------------------------------------------------------------

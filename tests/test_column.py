@@ -337,3 +337,53 @@ def test_off_tutorial_specifications_are_met_and_balances_close(feed, kw, check)
     assert abs(r.D + r.B - 100.0) < 1e-6
     assert abs(r.energy_balance_error_kW) < 1e-4
     assert r.x[0, 0] > 0.9 and r.x[-1, 1] > 0.9
+
+
+def test_reboiler_duty_specification_against_dwsim(feed):
+    """DWSIM run with reflux ratio 3 and reboiler duty 3500 kW (new simulation, not the tutorial). Observed: T 1.9 mK,
+    L 7.6e-5, V 0.012 mol/s, x and y 6e-5, Qc +6.8e-5, D +2e-4 mol/s."""
+    d = json.loads((HERE / 'rigorous_column_rr3_qr3500.json').read_text())
+    p = d['profile']
+    r = RigorousColumn(30, 15, P0, reflux_ratio=3.0, reboiler_duty=3500.0).solve(feed)
+    assert r.converged
+    assert np.abs(r.T - np.array(p['T_K'])).max() < 0.005
+    L, V = np.array(p['L_mol_s']), np.array(p['V_mol_s'])
+    assert np.abs(r.L / L - 1).max() < 3e-4 and np.abs(r.V[1:] - V[1:]).max() < 0.05
+    assert np.abs(r.x[:, 0] - p['x_benzene']).max() < 2e-4 and np.abs(r.y[:, 0] - p['y_benzene']).max() < 2e-4
+    assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
+    assert r.D == pytest.approx(d['products']['distillate_mol_s'], abs=1e-3)
+
+
+def test_boilup_ratio_specification_against_dwsim(feed):
+    """DWSIM run with reflux ratio 3 and boil-up ratio 2.5. DWSIM defines the boil-up ratio as V_N / B (120.88 / 48.352
+    = 2.5000), which confirms the definition used here. Observed: T 4.7 mK, L 7.9e-5, V 0.013 mol/s, x 1.7e-4,
+    y 1.4e-4, Qc +7.6e-5, Qr +2.6e-5, D +1.3e-3 mol/s. This point needs the continuation fallback (plain Newton stalls)."""
+    d = json.loads((HERE / 'rigorous_column_rr3_boilup2p5.json').read_text())
+    p = d['profile']
+    r = RigorousColumn(30, 15, P0, reflux_ratio=3.0, boilup_ratio=2.5).solve(feed)
+    assert r.converged
+    assert np.abs(r.T - np.array(p['T_K'])).max() < 0.01
+    L, V = np.array(p['L_mol_s']), np.array(p['V_mol_s'])
+    assert np.abs(r.L / L - 1).max() < 3e-4 and np.abs(r.V[1:] - V[1:]).max() < 0.05
+    assert np.abs(r.x[:, 0] - p['x_benzene']).max() < 5e-4 and np.abs(r.y[:, 0] - p['y_benzene']).max() < 5e-4
+    assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
+    assert r.Qr_kW == pytest.approx(d['duties']['reboiler_kW'], rel=2e-4)
+    assert r.D == pytest.approx(d['products']['distillate_mol_s'], abs=5e-3)
+
+
+def test_high_boilup_ratio_against_dwsim(feed):
+    """DWSIM run with reflux ratio 3 and boil-up ratio 3 (D = 54.96 mol/s: the bottoms benzene drops to ~1e-4, the case
+    where a global step scaling stalled). Compared on T, L, V and the duties (the DWSIM report has no compositions).
+    Observed: T 2.4 mK, L and V 7e-5, Qc +6.2e-5, Qr +1.9e-5, D +1.4e-3 mol/s, 12 iterations.
+    Plain Newton must converge on its own, without the continuation fallback."""
+    d = json.loads((HERE / 'rigorous_column_rr3_boilup3.json').read_text())
+    p = d['profile']
+    col = RigorousColumn(30, 15, P0, reflux_ratio=3.0, boilup_ratio=3.0)
+    r = col.solve(feed)
+    assert r.converged and r.iterations <= 20
+    assert np.abs(r.T - np.array(p['T_K'])).max() < 0.01
+    L, V = np.array(p['L_mol_s']), np.array(p['V_mol_s'])
+    assert np.abs(r.L / L - 1).max() < 3e-4 and np.abs(r.V[1:] / V[1:] - 1).max() < 3e-4
+    assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
+    assert r.Qr_kW == pytest.approx(d['duties']['reboiler_kW'], rel=2e-4)
+    assert r.D == pytest.approx(d['products']['distillate_mol_s'], abs=5e-3)
