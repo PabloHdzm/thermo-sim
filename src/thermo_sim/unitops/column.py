@@ -20,8 +20,8 @@ reference_data/dwsim/rigorous_column_benzene_toluene.json):
 Equations per stage j (component i): material balance, equilibrium ln(y_i/x_i) = ln K_i with K_i = phi_L,i(x) /
 phi_V,i(y) (the property method of the feed stream, see `StageThermo`) and energy balance. The condenser has its
 material balance, equilibrium of the incipient vapor and sum y = 1 (bubble point); the reboiler replaces the energy
-balance by its specification. One specification per side: condenser (reflux_ratio, distillate_flow, condenser_duty, distillate_fraction) and
-reboiler (bottoms_flow, boilup_ratio, reboiler_duty); the unspecified duties are explicit outputs of the energy balances.
+balance by its specification. One specification per side: condenser (reflux_ratio, distillate_flow, condenser_duty, distillate_fraction,
+distillate_recovery) and reboiler (bottoms_flow, boilup_ratio, reboiler_duty, bottoms_recovery); the unspecified duties are explicit outputs of the energy balances.
 The pairs D + B and Qc + Qr are rejected (the first fixes one split twice, the second is ill-posed). If plain Newton
 fails, a continuation from reflux ratio + bottoms flow to the requested values is tried.
 
@@ -34,7 +34,8 @@ solution in the DWSIM Wang-Henke, Naphtali-Sandholm and Inside-Out options up to
 (1e-5 in DWSIM), so the validation compares profiles and not iteration paths.
 
 Specification values: ``distillate_flow`` and ``bottoms_flow`` in mol/s, ``condenser_duty`` and ``reboiler_duty`` in kW
-(positive magnitudes), ``distillate_fraction=(component, x)`` the mole fraction of a component in the distillate
+(positive magnitudes), ``distillate_recovery=(component, r)`` and ``bottoms_recovery=(component, r)`` the fraction of the component fed that
+leaves in that product, ``distillate_fraction=(component, x)`` the mole fraction of a component in the distillate
 (total condenser: the condensate composition; mole basis only, as chosen in the DWSIM specification), ``reflux_ratio`` = reflux / distillate, ``boilup_ratio`` = V_N / B (vapor leaving the reboiler
 over the bottoms flow).
 
@@ -92,14 +93,16 @@ class ColumnResult:
 class RigorousColumn:
     _SOLVERS = ('naphtali_sandholm',)
 
-    _COND = ('reflux_ratio', 'distillate_flow', 'condenser_duty', 'distillate_fraction')
-    _REB = ('bottoms_flow', 'boilup_ratio', 'reboiler_duty')
+    _COND = ('reflux_ratio', 'distillate_flow', 'condenser_duty', 'distillate_fraction',
+            'distillate_recovery')
+    _REB = ('bottoms_flow', 'boilup_ratio', 'reboiler_duty', 'bottoms_recovery')
 
     def __init__(self, n_stages: int, feed_stage: int, P_top: float, *, reflux_ratio: float | None = None,
                  distillate_flow: float | None = None, condenser_duty: float | None = None,
                  bottoms_flow: float | None = None, boilup_ratio: float | None = None,
                  reboiler_duty: float | None = None,
-                 distillate_fraction: tuple[str, float] | None = None, fraction_basis: str = 'mole',
+                 distillate_fraction: tuple[str, float] | None = None, distillate_recovery: tuple[str, float] | None = None,
+                 bottoms_recovery: tuple[str, float] | None = None, fraction_basis: str = 'mole',
                  pressure_drop: float = 0.0, condenser: str = 'total',
                  efficiency: float = 1.0, solver: str = 'naphtali_sandholm', tol: float = 1e-10,
                  max_iter: int = 200, h_ig_correction=None, initial_guess: dict | None = None):
@@ -113,18 +116,27 @@ class RigorousColumn:
             raise NotImplementedError("stage efficiencies other than 1 are not validated yet")
         if fraction_basis != 'mole':
             raise NotImplementedError("distillate_fraction is validated on a mole basis only")
-        self.spec_comp = None
-        if distillate_fraction is not None:
+        self.comp_c = None                        # component of a composition-type condenser specification
+        self.comp_r = None                        # component of a composition-type reboiler specification
+
+        def _comp_spec(arg, label):
             try:
-                comp, xval = distillate_fraction
+                comp, xval = arg
             except (TypeError, ValueError):
-                raise ValueError("distillate_fraction must be (component name, mole fraction)") from None
+                raise ValueError(f"{label} must be (component name, fraction)") from None
             if not 0.0 < float(xval) < 1.0:
-                raise ValueError("the distillate mole fraction must be between 0 and 1")
-            self.spec_comp = str(comp)
-            distillate_fraction = float(xval)
+                raise ValueError(f"{label} must be between 0 and 1")
+            return str(comp), float(xval)
+
+        if distillate_fraction is not None:
+            self.comp_c, distillate_fraction = _comp_spec(distillate_fraction, "the distillate mole fraction")
+        if distillate_recovery is not None:
+            self.comp_c, distillate_recovery = _comp_spec(distillate_recovery, "the distillate recovery")
+        if bottoms_recovery is not None:
+            self.comp_r, bottoms_recovery = _comp_spec(bottoms_recovery, "the bottoms recovery")
         given = dict(reflux_ratio=reflux_ratio, distillate_flow=distillate_flow, condenser_duty=condenser_duty,
-                     distillate_fraction=distillate_fraction, bottoms_flow=bottoms_flow, boilup_ratio=boilup_ratio, reboiler_duty=reboiler_duty)
+                     distillate_fraction=distillate_fraction, distillate_recovery=distillate_recovery,
+                     bottoms_recovery=bottoms_recovery, bottoms_flow=bottoms_flow, boilup_ratio=boilup_ratio, reboiler_duty=reboiler_duty)
         cond = [k for k in self._COND if given[k] is not None]
         reb = [k for k in self._REB if given[k] is not None]
         if len(cond) != 1 or len(reb) != 1:
@@ -159,23 +171,32 @@ class RigorousColumn:
     def _prepare(self, feed):
         self.th = StageThermo(feed, h_ig_correction=self.h_ig_correction)
         self.C = self.th.n
-        self.ic = None
-        if self.spec_comp is not None:
-            if self.spec_comp not in self.th.names:
-                raise ValueError(f"distillate_fraction component {self.spec_comp!r} is not in the feed "
-                                 f"({', '.join(self.th.names)})")
-            self.ic = list(self.th.names).index(self.spec_comp)
+        self.ic = self.ir = None
+        for attr, comp in (('ic', self.comp_c), ('ir', self.comp_r)):
+            if comp is not None:
+                if comp not in self.th.names:
+                    raise ValueError(f"component {comp!r} of the specification is not in the feed "
+                                     f"({', '.join(self.th.names)})")
+                setattr(self, attr, list(self.th.names).index(comp))
         self.P = np.full(self.N, self.P_top)
         self.F = float(feed.fn) * 1000.0          # feed flow [mol/s] (Stream.fn is kmol/s)
         for kind, val in (self.spec_c, self.spec_r):
             if kind in ('distillate_flow', 'bottoms_flow') and not val < self.F:
                 raise ValueError(f"{kind} must be smaller than the feed flow")
-        if self.ic is not None and self.spec_r[0] == 'bottoms_flow':
-            zi = float(np.asarray(feed.z, float)[self.ic])
-            xmax = self.F * zi / (self.F - self.spec_r[1])
-            if self.spec_c[1] >= xmax:
-                raise ValueError(f"distillate_fraction {self.spec_c[1]:g} cannot be reached: with this bottoms flow the "
-                                 f"distillate carries at most {min(xmax, 1.0):.4g} of {self.spec_comp}")
+        zf = np.asarray(feed.z, float)
+        kc, vc = self.spec_c
+        kr, vr = self.spec_r
+        if kc == 'distillate_fraction' and kr == 'bottoms_flow':
+            xmax = self.F * zf[self.ic] / (self.F - vr)
+            if vc >= xmax:
+                raise ValueError(f"distillate_fraction {vc:g} cannot be reached: with this bottoms flow the "
+                                 f"distillate carries at most {min(xmax, 1.0):.4g} of {self.comp_c}")
+        if kc == 'distillate_recovery' and kr == 'bottoms_flow' and vc * self.F * zf[self.ic] >= self.F - vr:
+            raise ValueError(f"distillate_recovery {vc:g} cannot be reached: the distillate flow is only "
+                             f"{self.F - vr:g} mol/s")
+        if kc == 'distillate_flow' and kr == 'bottoms_recovery' and vr * self.F * zf[self.ir] >= self.F - vc:
+            raise ValueError(f"bottoms_recovery {vr:g} cannot be reached: the bottoms flow is only "
+                             f"{self.F - vc:g} mol/s")
         self.f = np.zeros((self.N, self.C))
         self.fH = np.zeros(self.N)               # feed enthalpy flow [W]
         jf = self.feed_stage - 1
@@ -264,6 +285,8 @@ class RigorousColumn:
                     F[j, 2 * C] = (L[j] - val) / Fs
                 elif kind == 'boilup_ratio':
                     F[j, 2 * C] = (V[j] - val * L[j]) / Fs
+                elif kind == 'bottoms_recovery':
+                    F[j, 2 * C] = (l[j, self.ir] - val * self.f[:, self.ir].sum()) / Fs
                 else:                             # reboiler_duty [kW]
                     Qr = L[j] * hL[j] + V[j] * hV[j] - L[j - 1] * hL[j - 1] - self.fH[j]
                     F[j, 2 * C] = (Qr - val * 1000.0) / Es
@@ -274,6 +297,8 @@ class RigorousColumn:
             g = (phi * L[0] - val) / Fs
         elif kind == 'distillate_fraction':       # total condenser: the distillate has the condensate composition
             g = l[0, self.ic] / L[0] - val
+        elif kind == 'distillate_recovery':
+            g = (phi * l[0, self.ic] - val * self.f[:, self.ic].sum()) / Fs
         else:                                     # condenser_duty [kW]
             g = ((V[1] * hV[1] - L[0] * hL[0]) - val * 1000.0) / Es
         return np.append(F.ravel(), g)
@@ -407,6 +432,10 @@ class RigorousColumn:
             return phi * L[0]
         if kind == 'distillate_fraction':
             return np.exp(lnl[0, self.ic]) / L[0]
+        if kind == 'distillate_recovery':
+            return phi * np.exp(lnl[0, self.ic]) / self.f[:, self.ic].sum()
+        if kind == 'bottoms_recovery':
+            return np.exp(lnl[N - 1, self.ir]) / self.f[:, self.ir].sum()
         if kind == 'condenser_duty':
             return (V[1] * hV[1] - L[0] * hL[0]) / 1000.0
         if kind == 'bottoms_flow':
@@ -473,7 +502,7 @@ class RigorousColumn:
         F0 = self._residual(u, th)
         best = (float(np.max(np.abs(F0))), u, th)
         since_best = 0
-        stall = 8
+        stall = 15
         it = 0
         converged = False
         for it in range(1, self.max_iter + 1):

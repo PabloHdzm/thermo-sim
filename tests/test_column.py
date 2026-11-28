@@ -278,6 +278,9 @@ def test_more_reflux_improves_purity_and_costs_energy(database, dwsim_method):
     (dict(distillate_fraction=('benzene', 1.2), bottoms_flow=50.0), ValueError),   # fraction outside (0, 1)
     (dict(distillate_fraction=('benzene', 0.98), distillate_flow=50.0, bottoms_flow=40.0), ValueError),
     (dict(distillate_fraction=('benzene', 0.98), bottoms_flow=50.0, fraction_basis='mass'), NotImplementedError),
+    (dict(distillate_recovery=('benzene', 1.0), bottoms_flow=50.0), ValueError),              # recovery must be < 1
+    (dict(distillate_recovery=('benzene', 0.95), reflux_ratio=3.0, boilup_ratio=2.0, bottoms_flow=50.0), ValueError),
+    (dict(bottoms_recovery=('toluene', 0.95), reboiler_duty=3500.0, reflux_ratio=3.0), ValueError),  # two reboiler specs
 ])
 def test_unsupported_and_invalid_options(kwargs, exc):
     with pytest.raises(exc):
@@ -447,3 +450,52 @@ def test_unreachable_distillate_fraction_is_rejected(feed):
         RigorousColumn(30, 15, P0, distillate_fraction=('benzene', 0.95), bottoms_flow=45.0).solve(feed)
     with pytest.raises(ValueError, match='not in the feed'):
         RigorousColumn(30, 15, P0, distillate_fraction=('water', 0.5), bottoms_flow=50.0).solve(feed)
+
+
+def test_bottoms_recovery_against_dwsim(feed):
+    """DWSIM run with toluene recovery in the bottoms 0.95 (toluene leaving in the bottoms / toluene fed) and R = 3.
+    Observed: T 0.8 mK, L 6.1e-5, V 8.2e-5, x 1.2e-5, Qc +4.0e-5, Qr -2.5e-5, D +6e-6 mol/s, reflux -3e-4 mol/s.
+    The profile starts with a Newton step of ln-flow size ~1500: it converges only with the per-variable step limits
+    and a stall criterion that tolerates the initial transient."""
+    d = json.loads((HERE / 'rigorous_column_tolrec095_r3.json').read_text())
+    p = d['profile']
+    r = RigorousColumn(30, 15, P0, bottoms_recovery=('toluene', 0.95), reflux_ratio=3.0).solve(feed)
+    assert r.converged and r.iterations <= 20
+    assert r.B * r.x[-1, 1] / 50.0 == pytest.approx(0.95, abs=1e-9)
+    assert np.abs(r.T - np.array(p['T_K'])).max() < 0.005
+    L, V = np.array(p['L_mol_s']), np.array(p['V_mol_s'])
+    assert np.abs(r.L / L - 1).max() < 3e-4 and np.abs(r.V[1:] / V[1:] - 1).max() < 3e-4
+    assert np.abs(r.x[:, 0] - p['x_benzene']).max() < 1e-4
+    assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
+    assert r.Qr_kW == pytest.approx(d['duties']['reboiler_kW'], rel=2e-4)
+    assert r.D == pytest.approx(d['products']['distillate_mol_s'], abs=5e-3)
+
+
+def test_distillate_recovery_round_trip(feed, tutorial):
+    """Benzene recovery and toluene recovery of the tutorial solution, imposed back, recover the tutorial profile."""
+    _, base = tutorial
+    rb = base.D * base.x[0, 0] / 50.0
+    rt = base.B * base.x[-1, 1] / 50.0
+    for kw in (dict(distillate_recovery=('benzene', rb), bottoms_flow=50.0),
+               dict(reflux_ratio=3.0, bottoms_recovery=('toluene', rt)),
+               dict(distillate_recovery=('benzene', rb), boilup_ratio=base.boilup_ratio)):
+        r = RigorousColumn(30, 15, P0, **kw).solve(feed)
+        assert r.converged
+        assert np.abs(r.T - base.T).max() < 1e-4
+        assert abs(r.Qc_kW - base.Qc_kW) < 1e-3 and abs(r.Qr_kW - base.Qr_kW) < 1e-3
+
+
+@pytest.mark.parametrize('boilup', [2.0, 2.5, 3.0])
+def test_benzene_recovery_with_boilup_ratio_is_solved(feed, boilup):
+    """Cases DWSIM could not converge (benzene recovery 0.95 with boil-up ratio 2, 2.5, 3): the predictions are stored
+    in reference_data/dwsim/pending_cases.json to be compared with another solver."""
+    pend = json.loads((HERE / 'pending_cases.json').read_text())['cases']
+    case = next(c for c in pend if c['specs']['boilup_ratio'] == boilup)
+    r = RigorousColumn(30, 15, P0, distillate_recovery=('benzene', 0.95), boilup_ratio=boilup).solve(feed)
+    assert r.converged
+    assert r.D * r.x[0, 0] / 50.0 == pytest.approx(0.95, abs=1e-9)
+    assert r.boilup_ratio == pytest.approx(boilup, abs=1e-8)
+    assert r.D == pytest.approx(case['distillate_mol_s'], abs=2e-3)
+    assert r.Qc_kW == pytest.approx(case['condenser_kW'], abs=0.05)
+    assert r.Qr_kW == pytest.approx(case['reboiler_kW'], abs=0.05)
+    assert abs(r.energy_balance_error_kW) < 1e-4

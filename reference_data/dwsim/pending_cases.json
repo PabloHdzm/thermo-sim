@@ -1,0 +1,65 @@
+{
+ "description": "Cases that DWSIM 10.2.12.0 could not run (the benzene recovery specification kept iterating without converging with boil-up ratios 2, 2.5 and 3). thermo-sim predictions with the same 30-stage, feed stage 15, 1.01325 bar, PR setup and the preheated feed (370 K), to be compared against another solver. Recovery = benzene flow in the distillate / benzene fed.",
+ "cases": [
+  {
+   "specs": {
+    "distillate_recovery": [
+     "benzene",
+     0.95
+    ],
+    "boilup_ratio": 2.0
+   },
+   "converged": true,
+   "iterations": 11,
+   "distillate_mol_s": 47.5069,
+   "bottoms_mol_s": 52.4931,
+   "reflux_ratio": 3.02,
+   "condenser_kW": 5788.94,
+   "reboiler_kW": 3504.78,
+   "T_top_K": 352.811,
+   "T_bottom_K": 381.639,
+   "x_benzene_distillate": 0.99985,
+   "x_benzene_bottoms": 0.047625
+  },
+  {
+   "specs": {
+    "distillate_recovery": [
+     "benzene",
+     0.95
+    ],
+    "boilup_ratio": 2.5
+   },
+   "converged": true,
+   "iterations": 19,
+   "distillate_mol_s": 47.5023,
+   "bottoms_mol_s": 52.4977,
+   "reflux_ratio": 3.6291,
+   "condenser_kW": 6665.41,
+   "reboiler_kW": 4381.26,
+   "T_top_K": 352.809,
+   "T_bottom_K": 381.639,
+   "x_benzene_distillate": 0.99995,
+   "x_benzene_bottoms": 0.047621
+  },
+  {
+   "specs": {
+    "distillate_recovery": [
+     "benzene",
+     0.95
+    ],
+    "boilup_ratio": 3.0
+   },
+   "converged": true,
+   "iterations": 10,
+   "distillate_mol_s": 47.5011,
+   "bottoms_mol_s": 52.4989,
+   "reflux_ratio": 4.2379,
+   "condenser_kW": 7541.69,
+   "reboiler_kW": 5257.54,
+   "T_top_K": 352.808,
+   "T_bottom_K": 381.639,
+   "x_benzene_distillate": 0.99998,
+   "x_benzene_bottoms": 0.04762
+  }
+ ]
+}
