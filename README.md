@@ -68,6 +68,7 @@ against experiment. Known differences are listed with their cause, not hidden.
 | P-T, P-H, P-S, T-H, T-S, V-P and V-T phase envelopes, natural gas and N2/CO2 mixtures | DWSIM | critical points identical, curves within 0.01 in (K, 100 ln P) | `test_dwsim_phase_envelope.py` |
 | Shortcut column (DSTWU), four feed states | DWSIM | minimum reflux and stages 1e-4, duties 1e-4 to 3e-4 | `test_dstwu.py` |
 | Rigorous column (MESH), 30 stages, benzene/toluene tutorial | DWSIM | temperature 0.0012 K, flows 7e-5, compositions 4.5e-5, duties 0.006 % | `test_column.py` |
+| Rigorous column, other specifications (reboiler duty, boil-up ratio, distillate flow, mole fraction, recovery, stage temperature), 8 new DWSIM runs | DWSIM | temperature 5 mK or less, flows 1.4e-4, compositions 1.7e-4, duties 1.1e-4 | `test_column.py` |
 | Pure N2 and H2 with PRSV2 | DWSIM | Z 5e-6 and fugacity coefficients 1e-5 (H2), N2 within 3e-6 | `test_dwsim_pure.py` |
 | Entropy of mixing | DWSIM | empirical rule, presented as a hypothesis with its evidence | `test_dwsim_mixing_entropy.py`, [`docs/validation_dwsim_entropy_mixing.md`](docs/validation_dwsim_entropy_mixing.md) |
 
@@ -101,9 +102,44 @@ through a diagnostic hook improves temperatures to 0.0005 K and flows to 9e-6, d
 DWSIM prints. The converged MESH solution does not depend on the algorithm, so profiles
 are compared and not iteration paths. The column also closes its own equations (component and
 energy balances, equilibrium, sums of fractions) to solver precision independently of DWSIM.
-Phase 1 supports reflux ratio and bottoms flow as specifications, a total condenser, uniform
-pressure and a stage efficiency of 1; other options raise `NotImplementedError` and are on the
-roadmap.
+One specification is given on each side of the column:
+
+| Condenser side | Reboiler side |
+|---|---|
+| `reflux_ratio` | `bottoms_flow` (mol/s) |
+| `distillate_flow` (mol/s) | `boilup_ratio` (V of the last stage / bottoms) |
+| `condenser_duty` (kW) | `reboiler_duty` (kW) |
+| `distillate_fraction=(component, x)` (mole fraction) | `bottoms_recovery=(component, r)` |
+| `distillate_recovery=(component, r)` | |
+| `stage_temperature=(stage, T)` for stage 1 | `stage_temperature=(stage, T)` for the last stage |
+
+A temperature on a tray takes the side that is left free. The pairs distillate flow with bottoms
+flow and condenser duty with reboiler duty are rejected (the first fixes the same split twice,
+the second only fixes the difference of the duties), as are a fraction or recovery that cannot be
+reached and a temperature outside the pure-component boiling points.
+
+Eight more DWSIM runs, one per specification type (tutorial feed, 30 stages, feed at stage 15,
+1.01325 bar), are reproduced with the same accuracy as the tutorial:
+
+| Specifications | Temperature | Flows | Compositions | Duties |
+|---|---:|---:|---:|---:|
+| R = 3, Qr = 3500 kW | 1.9 mK | 8e-5 | 6e-5 | 7e-5 |
+| R = 3, boil-up 2.5 | 4.7 mK | 8e-5 | 1.7e-4 | 8e-5 |
+| R = 3, boil-up 3 | 2.4 mK | 7e-5 | not reported | 6e-5 |
+| D = 45 mol/s, boil-up 2.5 | 1.0 mK | 7e-5 | 2e-5 | 3e-5 |
+| x(benzene, distillate) = 0.98, B = 50 | 1.1 mK | 1.4e-4 | 3e-5 | 1.1e-4 |
+| R = 3, toluene recovery in the bottoms 0.95 | 0.8 mK | 8e-5 | 1.2e-5 | 4e-5 |
+| T(condenser) = 353.5 K, B = 50 | 1.3 mK | 1.2e-4 | 3e-5 | 1.0e-4 |
+| T(reboiler) = 382.5 K, R = 3 | 1.7 mK | 1.1e-4 | 6e-5 | 5e-5 |
+
+The definitions were confirmed against these runs: the boil-up ratio is V/B of the last stage,
+a recovery is the component flow in the product over the component flow in the feed, and a
+fraction is a mole fraction of the product stream. The solver limits each step per variable
+(a trace flow that wants a huge change in its logarithm no longer shrinks the step of the rest
+of the column), so every specification converges directly in 6 to 12 iterations. The solver
+falls back to a continuation from reflux ratio and bottoms flow if plain Newton fails. A
+column takes about 2 s on a laptop. The other options (partial condenser, pressure drop, stage
+efficiency other than 1) raise `NotImplementedError` and are on the roadmap.
 
 ### Temperature-pressure grids (H2/N2/NH3)
 
@@ -219,7 +255,7 @@ Z (vapor / liquid) = 1.0340 / 0.2041
   molar volumes, densities, entropies and the Rackett/Peneloux volumes do.
 * Units: T [K], P [bar], molar flow [kmol/s], mass flow [kg/s], H [kJ/kmol],
   S and Cp [kJ/(kmol K)], density [kg/m3]. Lower-case `h`, `s`, `cp` are per kg. Column
-  profiles and the column bottoms specification are in mol/s, as in the DWSIM tables.
+  profiles and the flow specifications are in mol/s and the duties in kW, as in the DWSIM tables.
 * Energy properties are named `<X>_<kind>_<scope>[_<phase>]`, with `X` in `H, S, Cp`,
   `kind` in `ig` (ideal gas), `dep` (departure), `total`; `scope` in `mix`, `indiv`
   (pure components); phase `gas` or `liq`. Without a phase suffix you get the active
@@ -307,8 +343,9 @@ docs/                      validation notes and fit quality of the property data
 * The multistage compressor train (`CompressorTrain`) is tested against closed-form ideal-gas
   results and internal balances only: DWSIM has no multistage compressor block. A cascade of validated compressor
   and cooler blocks in DWSIM is on the roadmap.
-* The rigorous column supports reflux ratio and bottoms flow as specifications, a total
-  condenser, uniform pressure and efficiency 1. Column height and diameter are not computed yet.
+* The rigorous column supports a total condenser, uniform pressure and efficiency 1, with the
+  specifications listed above (fractions on a mole basis only). Column height and diameter are not
+  computed yet.
 * Ideal-gas Cp is a polynomial fitted to CoolProp over 200 to 1000 K (maximum fit error
   0.11 %); outside that range it is extrapolated linearly and a warning is raised.
 * No Henry's law; the gamma-phi model takes user-supplied activity coefficients only.
@@ -318,9 +355,8 @@ docs/                      validation notes and fit quality of the property data
 
 ## Roadmap
 
-* Column specifications (distillate flow, reboiler duty, component recovery or fraction, boil-up
-  ratio, temperature), pressure profile, subcooling, partial condenser, Murphree efficiency,
-  multiple feeds and side draws, then an Inside-Out solver and column internals.
+* Column: pressure profile, subcooling, partial condenser, Murphree efficiency, multiple feeds and
+  side draws, mass-basis fractions, then an Inside-Out solver and column internals.
 * DWSIM cascade of compressor and cooler blocks to validate the multistage train.
 * Performance: profiling and vectorization of the flash kernels.
 
