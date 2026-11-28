@@ -387,3 +387,20 @@ def test_high_boilup_ratio_against_dwsim(feed):
     assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
     assert r.Qr_kW == pytest.approx(d['duties']['reboiler_kW'], rel=2e-4)
     assert r.D == pytest.approx(d['products']['distillate_mol_s'], abs=5e-3)
+
+
+def test_distillate_flow_specification_against_dwsim(feed):
+    """DWSIM run with distillate flow 45 mol/s and boil-up ratio 2.5 (the distillate specification, first one not tied
+    to the reflux ratio). Observed: T 1.0 mK, L 5.3e-5, V 7.4e-5, x 2.1e-5, y 1.6e-5, Qc +3.2e-5, Qr -1.3e-5, reflux
+    -0.0056 mol/s, 7 iterations."""
+    d = json.loads((HERE / 'rigorous_column_d45_boilup2p5.json').read_text())
+    p = d['profile']
+    r = RigorousColumn(30, 15, P0, distillate_flow=45.0, boilup_ratio=2.5).solve(feed)
+    assert r.converged and r.iterations <= 15
+    assert np.abs(r.T - np.array(p['T_K'])).max() < 0.005
+    L, V = np.array(p['L_mol_s']), np.array(p['V_mol_s'])
+    assert np.abs(r.L / L - 1).max() < 3e-4 and np.abs(r.V[1:] / V[1:] - 1).max() < 3e-4
+    assert np.abs(r.x[:, 0] - p['x_benzene']).max() < 1e-4 and np.abs(r.y[:, 0] - p['y_benzene']).max() < 1e-4
+    assert r.Qc_kW == pytest.approx(d['duties']['condenser_kW'], rel=2e-4)
+    assert r.Qr_kW == pytest.approx(d['duties']['reboiler_kW'], rel=2e-4)
+    assert r.B == pytest.approx(55.0, abs=1e-6)
