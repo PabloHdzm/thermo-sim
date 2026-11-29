@@ -268,30 +268,34 @@ class RigorousColumn:
         U = u[:N * (2 * C + 1)].reshape(N, 2 * C + 1)
         return U[:, :C], U[:, C:2 * C], U[:, 2 * C]
 
-    def _stage_thermo(self, j, lnl, lnw, T):
-        """(ln K, h_L, h_V) of stage j for the block values."""
+    def _liq(self, j, lnl, T):
+        """(ln phi_L, h_L) of stage j."""
         l = np.exp(lnl)
-        x = l / l.sum()
+        return self.th.phase(T, self.P[j], l / l.sum(), False)
+
+    def _vap(self, j, lnw, T):
+        """(ln phi_V, h_V) of stage j (the condenser needs no vapor enthalpy)."""
         w = np.exp(lnw)
-        y = w / w.sum()
-        lnK = self.th.ln_K(T, self.P[j], x, y)
-        hL = self.th.h_liquid(T, self.P[j], x)
-        hV = self.th.h_vapor(T, self.P[j], y) if j > 0 else 0.0
-        return lnK, hL, hV
+        return self.th.phase(T, self.P[j], w / w.sum(), True, want_h=j > 0)
 
     def _thermo_all(self, u):
+        """Thermodynamics of every stage: (ln K, h_L, h_V, ln phi_L, ln phi_V). The last two let the Jacobian
+        re-evaluate one phase only when only that phase's composition is perturbed."""
         lnl, lnw, T = self._split(u)
-        lnK = np.zeros((self.N, self.C))
+        lpL = np.zeros((self.N, self.C))
+        lpV = np.zeros((self.N, self.C))
         hL = np.zeros(self.N)
         hV = np.zeros(self.N)
         for j in range(self.N):
-            lnK[j], hL[j], hV[j] = self._stage_thermo(j, lnl[j], lnw[j], T[j])
-        return lnK, hL, hV
+            lpL[j], hL[j] = self._liq(j, lnl[j], T[j])
+            lpV[j], h = self._vap(j, lnw[j], T[j])
+            hV[j] = h if j > 0 else 0.0
+        return lpL - lpV, hL, hV, lpL, lpV
 
     def _residual(self, u, th):
         N, C = self.N, self.C
         lnl, lnw, T = self._split(u)
-        lnK, hL, hV = th
+        lnK, hL, hV = th[:3]
         l = np.exp(lnl)
         L = l.sum(axis=1)
         w = np.exp(lnw)
@@ -350,7 +354,7 @@ class RigorousColumn:
         nb = 2 * C + 1
         n = N * nb
         J = np.zeros((n + 1, n + 1))
-        lnK0, hL0, hV0 = th
+        lnK0, hL0, hV0, lpL0, lpV0 = th
         for k in range(nb):
             dk = 1e-6 if k < 2 * C else 1e-5
             for color in range(3):
@@ -359,11 +363,16 @@ class RigorousColumn:
                 stages = list(range(color, N, 3))
                 for j in stages:
                     blk[j, k] += dk
-                lnK, hL, hV = lnK0.copy(), hL0.copy(), hV0.copy()
+                hL, hV = hL0.copy(), hV0.copy()
+                lpL, lpV = lpL0.copy(), lpV0.copy()
                 lnl, lnw, T = self._split(up)
                 for j in stages:
-                    lnK[j], hL[j], hV[j] = self._stage_thermo(j, lnl[j], lnw[j], T[j])
-                Fp = self._residual(up, (lnK, hL, hV))
+                    if k < C or k == 2 * C:        # liquid composition or temperature changed
+                        lpL[j], hL[j] = self._liq(j, lnl[j], T[j])
+                    if k >= C:                     # vapor composition or temperature changed
+                        lpV[j], h = self._vap(j, lnw[j], T[j])
+                        hV[j] = h if j > 0 else 0.0
+                Fp = self._residual(up, (lpL - lpV, hL, hV))
                 dF = (Fp - F0) / dk
                 for j in stages:
                     r0, r1 = max(j - 1, 0), min(j + 2, N)
@@ -388,6 +397,41 @@ class RigorousColumn:
     # ------------------------------------------------------------------------------------------------------------
     # initial estimate
     # ------------------------------------------------------------------------------------------------------------
+    def _bubble(self, P, x, T0, y0=None):
+        """Bubble point (T, y) of liquid x at pressure P for the initial estimate. A Newton iteration in T with the
+        vapor composition updated by successive substitution, warm-started from a neighbouring stage; it is much
+        cheaper than the general saturation solver, which scans temperatures first. If it does not converge, the
+        general solver is used."""
+        th = self.th
+        x = np.asarray(x, float)
+        T = float(T0)
+        y = x.copy() if y0 is None else np.asarray(y0, float)
+        lpl = None
+        try:
+            for _ in range(60):
+                lpl = th.phase(T, P, x, False, want_h=False)[0]
+                lpv = th.phase(T, P, y, True, want_h=False)[0]
+                Kx = np.exp(lpl - lpv) * x
+                g = float(np.log(Kx.sum()))
+                dT = 1e-4
+                lpl2 = th.phase(T + dT, P, x, False, want_h=False)[0]
+                lpv2 = th.phase(T + dT, P, y, True, want_h=False)[0]
+                g2 = float(np.log((np.exp(lpl2 - lpv2) * x).sum()))
+                slope = (g2 - g) / dT
+                ynew = Kx / Kx.sum()
+                if abs(g) < 1e-12 and np.abs(ynew - y).max() < 1e-11:
+                    return T, ynew
+                y = ynew
+                if slope < 1e-8:
+                    break
+                T -= float(np.clip(g / slope, -25.0, 25.0))
+                if not 50.0 < T < 2000.0:
+                    break
+        except (FloatingPointError, ValueError, ZeroDivisionError):
+            pass
+        sat = self.th.eng.bubble_T(P, x)
+        return float(sat.T), np.asarray(sat.w, float) / np.sum(sat.w)
+
     def _initial(self):
         N, C, F = self.N, self.C, self.F
         z = self.f.sum(axis=0) / F
@@ -429,19 +473,19 @@ class RigorousColumn:
             Vs[j] = 0.0 if j == 0 else (Vr if j <= self.jf else Vr - (1 - q) * F)
         Ls[0] = Vr                              # total condensate
         Ls[N - 1] = Bm
+        Tg, yg = float(self.feed.T), None
         for j in range(N):
-            sat = eng.bubble_T(self.P[j], xs[j])
-            T[j] = float(sat.T)
-            ys[j] = np.asarray(sat.w, float) / np.sum(sat.w)
+            Tj, yj = self._bubble(self.P[j], xs[j], Tg, yg)
+            T[j], ys[j] = Tj, yj
+            Tg, yg = Tj, yj
         for j in range(N):
             lnl[j] = np.log(Ls[j] * xs[j])
             lnw[j] = np.log(ys[j]) if j == 0 else np.log(Vs[j] * ys[j])
         # the condensate has the composition of the vapor of stage 1
         x0 = ys[1]
         lnl[0] = np.log(Vs[1] * x0)
-        sat0 = eng.bubble_T(self.P[0], x0)
-        T[0] = float(sat0.T)
-        lnw[0] = np.log(np.asarray(sat0.w, float) / np.sum(sat0.w))
+        T[0], y0 = self._bubble(self.P[0], x0, T[1], ys[1])
+        lnw[0] = np.log(y0)
         U = np.zeros((N, 2 * C + 1))
         U[:, :C], U[:, C:2 * C], U[:, 2 * C] = lnl, lnw, T
         return np.append(U.ravel(), 1.0 / (1.0 + R))
@@ -468,7 +512,7 @@ class RigorousColumn:
         """Current value of a specification kind at the point u (same units as the user value)."""
         N = self.N
         lnl, lnw, T = self._split(u)
-        lnK, hL, hV = th
+        lnK, hL, hV = th[:3]
         L = np.exp(lnl).sum(axis=1)
         w = np.exp(lnw)
         w[0] = 0.0
@@ -625,7 +669,7 @@ class RigorousColumn:
     def _result(self, u, th, converged, iterations, nF):
         N, C = self.N, self.C
         lnl, lnw, T = self._split(u)
-        lnK, hL, hV = th
+        lnK, hL, hV = th[:3]
         l = np.exp(lnl)
         L = l.sum(axis=1)
         w = np.exp(lnw)

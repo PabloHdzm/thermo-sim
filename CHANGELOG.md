@@ -21,8 +21,13 @@ All notable changes to this project are listed here. The format follows
 - The rigorous column limits each Newton step per variable (flow logarithms, temperatures,
   distillate fraction) instead of scaling the whole step by its worst component, with a damping
   floor, non-monotone acceptance and stall detection. Boil-up ratios and recoveries that
-  stalled now converge directly in 6 to 14 iterations (about 2 s); a continuation from reflux
+  stalled now converge directly in 6 to 14 iterations; a continuation from reflux
   ratio and bottoms flow remains as a fallback.
+- Rigorous column speed: each stage evaluates one phase with a single cubic solve and caches
+  everything that depends only on temperature (`StageThermo.phase`), the Jacobian re-evaluates
+  only the phase whose composition is perturbed, and the initial estimate uses a warm-started
+  bubble-point iteration. Results are unchanged (the tutorial case still agrees with DWSIM to the
+  same digits); a 30-stage benzene/toluene column drops from about 2 s to 0.3 to 0.5 s.
 
 ### Planned
 - Column: pressure profile, subcooling, partial condenser, Murphree efficiency, several feeds and

@@ -114,6 +114,42 @@ def test_stage_enthalpy_is_the_stream_enthalpy(database, dwsim_method, T, z_b, p
     assert h == pytest.approx(s.props.H_total_mix, rel=1e-12)
 
 
+@pytest.mark.parametrize('T, x_b', [(340.0, 0.5), (352.0, 0.9), (372.0, 0.2), (395.0, 0.4)])
+def test_fast_stage_path_equals_the_reference_functions(database, dwsim_method, T, x_b):
+    """StageThermo.phase (one cubic solve, cached a(T)) gives the same ln phi and enthalpy as the reference
+    functions that the stage enthalpy test ties to the Stream."""
+    th = StageThermo(_feed(database, dwsim_method, 370.0))
+    x = np.array([x_b, 1.0 - x_b])
+    for _ in range(2):                                   # the second pass goes through the caches
+        lpl, hl = th.phase(T, P0, x, False)
+        lpv, hv = th.phase(T, P0, x, True)
+        assert lpl == pytest.approx(th.ln_phi_liquid(T, P0, x), rel=0, abs=1e-13)
+        assert lpv == pytest.approx(th.ln_phi_vapor(T, P0, x), rel=0, abs=1e-13)
+        assert hl == pytest.approx(th.h_liquid(T, P0, x), rel=1e-13)
+        assert hv == pytest.approx(th.h_vapor(T, P0, x), rel=1e-13)
+    assert np.isnan(th.phase(T, P0, x, True, want_h=False)[1])
+
+
+@pytest.mark.parametrize('x_b', [0.001, 0.2, 0.5, 0.8, 0.999])
+def test_initial_bubble_point_matches_the_saturation_solver(feed, x_b):
+    col = RigorousColumn(30, 15, P0, reflux_ratio=3.0, bottoms_flow=50.0)
+    col._prepare(feed)
+    x = np.array([x_b, 1.0 - x_b])
+    T, y = col._bubble(P0, x, 370.0)
+    sat = col.th.eng.bubble_T(P0, x)
+    assert T == pytest.approx(float(sat.T), abs=1e-6)
+    assert y == pytest.approx(np.asarray(sat.w) / np.sum(sat.w), abs=1e-8)
+
+
+def test_solve_time_budget(feed):
+    """Guards against a performance regression (the solver used to take about 2 s here); generous margin for slow CI."""
+    import time
+    t0 = time.perf_counter()
+    r = RigorousColumn(30, 15, P0, reflux_ratio=3.0, boilup_ratio=2.5).solve(feed)
+    assert r.converged
+    assert time.perf_counter() - t0 < 3.0
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # the solution satisfies its own equations
 # ---------------------------------------------------------------------------------------------------------------------
