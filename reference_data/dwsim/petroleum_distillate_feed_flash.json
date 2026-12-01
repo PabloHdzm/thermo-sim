@@ -1,0 +1,75 @@
+{
+ "description": "Feed of the DWSIM tutorial 'Distillation Curves and Secondary Specifications' (library flowsheet distillate_fractionation): the nine pseudocomponents at 250 C and 2 bar, 60 kg/s, Peng-Robinson. DWSIM options: Ideal VLE with nested loops and fail-safe, Rackett density with experimental data and Peneloux volume translation (defaults); R = 8.314.",
+ "T_K": 523.15,
+ "P_bar": 2.0,
+ "mass_flow_kg_s": 60.0,
+ "molar_flow_mol_s": 355.693,
+ "z": [
+  0.14677256,
+  0.1340209,
+  0.14701195,
+  0.12734535,
+  0.10754305,
+  0.094479835,
+  0.084772439,
+  0.07473654,
+  0.083317384
+ ],
+ "y": [
+  0.22391826,
+  0.19687898,
+  0.20295502,
+  0.15630528,
+  0.10605035,
+  0.063476915,
+  0.032259808,
+  0.013408008,
+  0.0047473768
+ ],
+ "x": [
+  0.017310477,
+  0.028535612,
+  0.05313106,
+  0.078746234,
+  0.11004801,
+  0.14650739,
+  0.17289652,
+  0.17765503,
+  0.21516966
+ ],
+ "vapor_mole_fraction": 0.626628,
+ "vapor_mass_fraction": 0.485339,
+ "mixture": {
+  "MW": 168.685,
+  "molar_enthalpy_kJ_kmol": 52401.9,
+  "specific_enthalpy_kJ_kg": 310.65,
+  "molar_entropy_kJ_kmol_K": 156.462
+ },
+ "vapor": {
+  "MW": 130.649,
+  "molar_enthalpy_kJ_kmol": 54831.9,
+  "ideal_gas_cp_kJ_kg_K": 2.31597,
+  "cp_kJ_kg_K": 2.33207,
+  "molar_flow_mol_s": 222.887
+ },
+ "liquid": {
+  "MW": 232.514,
+  "molar_enthalpy_kJ_kmol": 48321.9,
+  "cp_kJ_kg_K": 2.61438,
+  "molar_flow_mol_s": 132.806
+ },
+ "pseudocomponent_cp_kJ_kg_K": {
+  "component": "NBP 59C",
+  "T_K": [
+   350,
+   450,
+   600
+  ],
+  "cp": [
+   1.48094,
+   1.89887,
+   2.45417
+  ],
+  "note": "350 and 450 K are real-phase Cp, 600 K is the ideal-gas Cp; the 600 K value fixes B1 = -(3.434 - 7.14 omega) 1e-4"
+ }
+}

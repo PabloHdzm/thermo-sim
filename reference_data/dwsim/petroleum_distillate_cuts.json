@@ -1,0 +1,148 @@
+{
+ "description": "Pseudocomponents of the straight-run distillate of the DWSIM tutorial 'Distillation Curves and Secondary Specifications', built the way the tutorial's Python script does it (cuts from a TBP curve, constant Watson K 11.8, Riazi MW, Riazi-Daubert Tc and Pc, Lee-Kesler acentric factor, Peng-Robinson property package). Values read from the DWSIM library flowsheet distillate_fractionation. The mole fractions are those of the feed (60 kg/s).",
+ "source": "DWSIM library flowsheet distillate_fractionation (published with the DWSIM tutorial 09, script route)",
+ "inputs": {
+  "tbp_volume_percent": [
+   0,
+   5,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   95,
+   100
+  ],
+  "tbp_C": [
+   36,
+   75,
+   110,
+   160,
+   210,
+   262,
+   312,
+   362,
+   420,
+   490,
+   580,
+   650,
+   760
+  ],
+  "cut_points_C": [
+   36,
+   80,
+   120,
+   160,
+   200,
+   240,
+   280,
+   320,
+   360,
+   420
+  ],
+  "watson_k": 11.8,
+  "feed_mass_flow_kg_s": 60.0
+ },
+ "pseudocomponents": [
+  {
+   "name": "NBP 59C",
+   "MW": 81.7814,
+   "Tc_C": 236.569,
+   "Pc_bar": 36.533,
+   "Vc_m3_kmol": 0.315801,
+   "Zc": 0.272244,
+   "omega": 0.234449,
+   "mole_fraction": 0.14677256
+  },
+  {
+   "name": "NBP 103C",
+   "MW": 102.715,
+   "Tc_C": 286.774,
+   "Pc_bar": 30.9718,
+   "Vc_m3_kmol": 0.40202,
+   "Zc": 0.26747,
+   "omega": 0.294122,
+   "mole_fraction": 0.1340209
+  },
+  {
+   "name": "NBP 141C",
+   "MW": 123.074,
+   "Tc_C": 328.402,
+   "Pc_bar": 27.0513,
+   "Vc_m3_kmol": 0.48669,
+   "Zc": 0.263243,
+   "omega": 0.346957,
+   "mole_fraction": 0.14701195
+  },
+  {
+   "name": "NBP 180C",
+   "MW": 146.408,
+   "Tc_C": 369.637,
+   "Pc_bar": 23.709,
+   "Vc_m3_kmol": 0.583314,
+   "Zc": 0.258785,
+   "omega": 0.402692,
+   "mole_fraction": 0.12734535
+  },
+  {
+   "name": "NBP 220C",
+   "MW": 173.158,
+   "Tc_C": 410.476,
+   "Pc_bar": 20.8641,
+   "Vc_m3_kmol": 0.692123,
+   "Zc": 0.254071,
+   "omega": 0.461614,
+   "mole_fraction": 0.10754305
+  },
+  {
+   "name": "NBP 260C",
+   "MW": 203.984,
+   "Tc_C": 451.107,
+   "Pc_bar": 18.4341,
+   "Vc_m3_kmol": 0.81353,
+   "Zc": 0.249054,
+   "omega": 0.524321,
+   "mole_fraction": 0.094479835
+  },
+  {
+   "name": "NBP 300C",
+   "MW": 237.873,
+   "Tc_C": 489.761,
+   "Pc_bar": 16.4444,
+   "Vc_m3_kmol": 0.940938,
+   "Zc": 0.243946,
+   "omega": 0.58817,
+   "mole_fraction": 0.084772439
+  },
+  {
+   "name": "NBP 339C",
+   "MW": 275.868,
+   "Tc_C": 527.415,
+   "Pc_bar": 14.7684,
+   "Vc_m3_kmol": 1.07544,
+   "Zc": 0.238624,
+   "omega": 0.654701,
+   "mole_fraction": 0.07473654
+  },
+  {
+   "name": "NBP 389C",
+   "MW": 330.074,
+   "Tc_C": 573.379,
+   "Pc_bar": 13.0245,
+   "Vc_m3_kmol": 1.25156,
+   "Zc": 0.231613,
+   "omega": 0.742337,
+   "mole_fraction": 0.083317384
+  }
+ ],
+ "tutorial_ideal_cut_rates_mol_s": {
+  "light_gas_oil_above_360C": 29.6,
+  "kerosene_175_to_245C": 83.5,
+  "diesel_245_to_360C": 90.3
+ },
+ "notes": "Zc equals the Rackett parameter in DWSIM. Zc = 0.291 - 0.080 omega and Vc = Zc R Tc / Pc with R = 8314 J/(kmol K) reproduce every value here. The Classic UI wizard estimates SG with another correlation and rescales to the bulk API gravity, so its table differs from these values."
+}

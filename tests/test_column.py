@@ -302,7 +302,7 @@ def test_more_reflux_improves_purity_and_costs_energy(database, dwsim_method):
 @pytest.mark.parametrize('kwargs, exc', [
     (dict(reflux_ratio=3.0), ValueError),                                           # needs a reboiler specification
     (dict(reflux_ratio=3.0, bottoms_flow=50.0, condenser='partial'), NotImplementedError),
-    (dict(reflux_ratio=3.0, bottoms_flow=50.0, pressure_drop=0.2), NotImplementedError),
+    (dict(reflux_ratio=3.0, bottoms_flow=50.0, pressure_drop=-0.2), ValueError),
     (dict(reflux_ratio=3.0, bottoms_flow=50.0, efficiency=0.7), NotImplementedError),
     (dict(reflux_ratio=3.0, bottoms_flow=50.0, solver='wang_henke'), NotImplementedError),
     (dict(reflux_ratio=-1.0, bottoms_flow=50.0), ValueError),

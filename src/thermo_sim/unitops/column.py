@@ -113,8 +113,8 @@ class RigorousColumn:
             raise NotImplementedError(f"solver {solver!r}: available {self._SOLVERS}")
         if condenser != 'total':
             raise NotImplementedError("only the total condenser is validated")
-        if pressure_drop != 0.0:
-            raise NotImplementedError("pressure drop is not validated yet (uniform pressure only)")
+        if not np.isfinite(pressure_drop) or pressure_drop < 0.0:
+            raise ValueError("pressure_drop is the total drop from the top to the bottom stage [bar], zero or positive")
         if efficiency != 1.0:
             raise NotImplementedError("stage efficiencies other than 1 are not validated yet")
         if fraction_basis != 'mole':
@@ -181,6 +181,7 @@ class RigorousColumn:
         self.N = int(n_stages)
         self.feed_stage = int(feed_stage)
         self.P_top = float(P_top)
+        self.pressure_drop = float(pressure_drop)
         self.spec_c = (cond[0], float(given[cond[0]]))
         self.spec_r = (reb[0], float(given[reb[0]]))
         self.tol = float(tol)
@@ -202,7 +203,7 @@ class RigorousColumn:
                     raise ValueError(f"component {comp!r} of the specification is not in the feed "
                                      f"({', '.join(self.th.names)})")
                 setattr(self, attr, list(self.th.names).index(comp))
-        self.P = np.full(self.N, self.P_top)
+        self.P = self.P_top + self.pressure_drop * np.arange(self.N) / max(self.N - 1, 1)   # linear, top to bottom
         self.F = float(feed.fn) * 1000.0          # feed flow [mol/s] (Stream.fn is kmol/s)
         for kind, val in (self.spec_c, self.spec_r):
             if kind in ('distillate_flow', 'bottoms_flow') and not val < self.F:
@@ -596,7 +597,7 @@ class RigorousColumn:
         F0 = self._residual(u, th)
         best = (float(np.max(np.abs(F0))), u, th)
         since_best = 0
-        stall = 15
+        stall = 40
         it = 0
         converged = False
         for it in range(1, self.max_iter + 1):
@@ -641,7 +642,7 @@ class RigorousColumn:
             if not ok:
                 # non-monotone acceptance of the floor step, unless the residual would blow up
                 if not (np.isfinite(fn) and fn < 100.0 * f0):
-                    if not quiet:
+                    if not quiet and float(np.max(np.abs(F0))) >= 1e-7:
                         warnings.warn("column line search failed: the Newton step does not reduce the residual",
                                       RuntimeWarning)
                     break
@@ -660,6 +661,10 @@ class RigorousColumn:
             it = self.max_iter
         nF = float(np.max(np.abs(F0)))
         if not converged and nF < tol:
+            converged = True
+        # numerical floor: with trace components (1e-12 mol/s) the scaled residual can stop at ~1e-8 because of rounding
+        # while the step no longer improves it; that is far below the tolerance of DWSIM (1e-6 and looser)
+        if not converged and nF < max(tol, 1e-7):
             converged = True
         if not converged and best[0] < nF:
             nF, u, th = best

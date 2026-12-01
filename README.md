@@ -138,8 +138,8 @@ fraction is a mole fraction of the product stream. The solver limits each step p
 (a trace flow that wants a huge change in its logarithm no longer shrinks the step of the rest
 of the column), so every specification converges directly in 6 to 12 iterations. The solver
 falls back to a continuation from reflux ratio and bottoms flow if plain Newton fails. A
-column takes about 2 s on a laptop. The other options (partial condenser, pressure drop, stage
-efficiency other than 1) raise `NotImplementedError` and are on the roadmap.
+column takes about 2 s on a laptop. The pressure drop is linear from the condenser to the
+reboiler. The other options (partial condenser, stage efficiency other than 1) raise `NotImplementedError` and are on the roadmap.
 
 ### Temperature-pressure grids (H2/N2/NH3)
 
@@ -343,7 +343,7 @@ docs/                      validation notes and fit quality of the property data
 * The multistage compressor train (`CompressorTrain`) is tested against closed-form ideal-gas
   results and internal balances only: DWSIM has no multistage compressor block. A cascade of validated compressor
   and cooler blocks in DWSIM is on the roadmap.
-* The rigorous column supports a total condenser, uniform pressure and efficiency 1, with the
+* The rigorous column supports a total condenser, a linear pressure profile and efficiency 1, with the
   specifications listed above (fractions on a mole basis only). Column height and diameter are not
   computed yet.
 * Ideal-gas Cp is a polynomial fitted to CoolProp over 200 to 1000 K (maximum fit error
