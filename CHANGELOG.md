@@ -6,6 +6,10 @@ All notable changes to this project are listed here. The format follows
 ## [Unreleased]
 
 ### Added
+- `benchmarks/column_bench.py`: robustness benchmark of the rigorous column over about 210 generated columns
+  (binary, light alkanes, polar mixture, petroleum cuts with side draws), with the success rate of plain Newton, the
+  fallback used, other-root detection and the margin to the edge of the basin of convergence (perturbed initial
+  estimates). Baseline in `benchmarks/results/baseline.json`; a smoke test runs two cases.
 - Rigorous column specifications: distillate flow, condenser duty, reboiler duty, boil-up ratio
   (vapor of the last stage over the bottoms), mole fraction of a component in the distillate,
   component recovery in the distillate or in the bottoms, and the temperature of any stage. One
@@ -22,11 +26,26 @@ All notable changes to this project are listed here. The format follows
   correlations (Riazi-Daubert critical properties, Riazi molecular weight, Lee-Kesler acentric
   factor, Kesler-Lee ideal-gas Cp, constant Watson K for the specific gravity) and
   `component_table` to build the component database from them.
+- Rigorous column liquid side draws: `side_draws=[(stage, flow in mol/s), ...]` (stages 2 to N - 1, one
+  per stage). Each draw has the composition and temperature of its stage, `ColumnResult.L` is the liquid
+  that continues down (DWSIM convention), the energy balance includes the draws and
+  `ColumnResult.side_streams` holds one `Stream` per draw.
+- `ColumnResult.method_used` and `ColumnResult.notes`: the solver now says when plain Newton failed and the
+  solution comes from a continuation (in the specifications or in the side-draw flows), or when the
+  convergence was accepted at the numerical floor. The continuation also raises a `RuntimeWarning`.
+- DWSIM 10.3.0 reference of the same column with kerosene (83.5 mol/s, stage 6) and diesel (90.3 mol/s,
+  stage 11) side draws and bottoms of 29.6354 mol/s (temperatures within 0.001 K, flows within 5e-5,
+  duties within 4e-5, mole fractions within 3e-4).
 - DWSIM 10.3.0 references for the distillate tutorial: nine cuts, feed flash and a 20-stage
   column of those pseudocomponents without side draws (temperatures within 0.01 K, duties within
   1e-5, flows within 5e-5, mole fractions within 2.1e-4), with their tests.
 
 ### Changed
+- Rigorous column robustness, found with the benchmark (24 more of 210 generated columns now have a solution): the
+  bubble point of the initial estimate starts from Wilson's K-values and never fails (the general saturation
+  solver finds no bubble point for water-rich liquids with PR), the flows of the estimate stay positive (a saturated
+  vapor feed left no vapor below the feed), the line search tries a second pass with a damping floor of 0.02 before
+  giving up, and a residual below 1e-7 is judged on the best point of the iteration, not on the last one.
 - The rigorous column limits each Newton step per variable (flow logarithms, temperatures,
   distillate fraction) instead of scaling the whole step by its worst component, with a damping
   floor, non-monotone acceptance and stall detection. Boil-up ratios and recoveries that
@@ -42,7 +61,7 @@ All notable changes to this project are listed here. The format follows
   improves is accepted as converged (rounding floor with trace flows of 1e-12 mol/s).
 
 ### Planned
-- Column: side draws, subcooling, partial condenser, Murphree efficiency, several feeds,
+- Column: vapor side draws, subcooling, partial condenser, Murphree efficiency, several feeds,
   mass-basis fractions.
 - Distillation curves (TBP, D86, D2887, D1160, EFV) and secondary specifications on product
   properties.

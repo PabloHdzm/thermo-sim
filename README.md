@@ -139,7 +139,7 @@ fraction is a mole fraction of the product stream. The solver limits each step p
 of the column), so every specification converges directly in 6 to 12 iterations. The solver
 falls back to a continuation from reflux ratio and bottoms flow if plain Newton fails. A
 column takes about 2 s on a laptop. The pressure drop is linear from the condenser to the
-reboiler. The other options (partial condenser, stage efficiency other than 1) raise `NotImplementedError` and are on the roadmap.
+reboiler. Liquid side draws with a specified flow are supported. The other options (partial condenser, stage efficiency other than 1) raise `NotImplementedError` and are on the roadmap.
 
 ### Temperature-pressure grids (H2/N2/NH3)
 
@@ -355,8 +355,8 @@ docs/                      validation notes and fit quality of the property data
 
 ## Roadmap
 
-* Column: pressure profile, subcooling, partial condenser, Murphree efficiency, multiple feeds and
-  side draws, mass-basis fractions, then an Inside-Out solver and column internals.
+* Column: subcooling, partial condenser, Murphree efficiency, multiple feeds and
+  vapor side draws, mass-basis fractions, then an Inside-Out solver and column internals.
 * DWSIM cascade of compressor and cooler blocks to validate the multistage train.
 * Performance: profiling and vectorization of the flash kernels.
 
