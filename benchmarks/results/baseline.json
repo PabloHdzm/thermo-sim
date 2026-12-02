@@ -1,0 +1,9349 @@
+{
+ "cases": [
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.5,
+   "R": 1.0,
+   "B_frac": 0.3,
+   "vf": 0.4,
+   "zl": 0.5,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-000"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 3.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-001"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.5,
+   "R": 1.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.5,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-002"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.5,
+   "R": 1.0,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-003"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.5,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-004"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.5,
+   "R": 3.5,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.8,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-005"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.5,
+   "R": 3.5,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.5,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-006"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.8,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-007"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.5,
+   "R": 3.5,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-008"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.7,
+   "vf": 1.0,
+   "zl": 0.8,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-009"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.3,
+   "R": 2.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-010"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.3,
+   "R": 5.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.8,
+   "pair": "rec+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-011"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.7,
+   "R": 1.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.5,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-012"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.5,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.5,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-013"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.5,
+   "R": 2.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.8,
+   "pair": "rec+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-014"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.7,
+   "R": 1.0,
+   "B_frac": 0.7,
+   "vf": 0.0,
+   "zl": 0.8,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-015"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.5,
+   "R": 1.0,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "xD+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-016"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.3,
+   "R": 3.5,
+   "B_frac": 0.7,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-017"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.3,
+   "R": 1.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.5,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-018"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.3,
+   "R": 2.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-019"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.5,
+   "R": 2.0,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-020"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.3,
+   "R": 3.5,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-021"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.5,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 1.0,
+   "zl": 0.8,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-022"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.7,
+   "vf": 1.0,
+   "zl": 0.8,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-023"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.5,
+   "R": 1.0,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-024"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.5,
+   "R": 1.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.8,
+   "pair": "rec+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-025"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.8,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-026"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.3,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.8,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-027"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.3,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-028"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "zl": 0.2,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-029"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.3,
+   "R": 3.5,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.8,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-030"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.5,
+   "R": 1.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.8,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-031"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.2,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-032"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.8,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-033"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.5,
+   "R": 1.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.8,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-034"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-035"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.2,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-036"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.3,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.5,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-037"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.7,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-038"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.8,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-039"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.5,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "xD+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-040"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-041"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 0.4,
+   "zl": 0.8,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-042"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.3,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 1.0,
+   "zl": 0.5,
+   "pair": "rec+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-043"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.7,
+   "vf": 0.4,
+   "zl": 0.2,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-044"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.5,
+   "R": 2.0,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.5,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-045"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.3,
+   "R": 3.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.8,
+   "pair": "xD+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-046"
+  },
+  {
+   "family": "btx",
+   "N": 20,
+   "jf_frac": 0.3,
+   "R": 5.0,
+   "B_frac": 0.7,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "rec+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-047"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.3,
+   "R": 2.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.8,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-048"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.3,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-049"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.7,
+   "R": 2.0,
+   "B_frac": 0.3,
+   "vf": 0.4,
+   "zl": 0.8,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-050"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-051"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.5,
+   "R": 3.5,
+   "B_frac": 0.7,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-052"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "zl": 0.8,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-053"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.3,
+   "R": 1.0,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "zl": 0.2,
+   "pair": "xD+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-054"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 3.5,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-055"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.3,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.5,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-056"
+  },
+  {
+   "family": "btx",
+   "N": 40,
+   "jf_frac": 0.5,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-057"
+  },
+  {
+   "family": "btx",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 2.0,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.8,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-058"
+  },
+  {
+   "family": "btx",
+   "N": 12,
+   "jf_frac": 0.3,
+   "R": 2.0,
+   "B_frac": 0.7,
+   "vf": 0.0,
+   "zl": 0.5,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "btx-059"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.3,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "R+brec",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-000"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.3,
+   "R": 3.0,
+   "B_frac": 0.3,
+   "vf": 0.3,
+   "zl": 0.2,
+   "pair": "R+BR",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-001"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.3,
+   "R": 1.5,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "R+BR",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-002"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "R+BR",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-003"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.5,
+   "R": 1.5,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "Qc+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-004"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.3,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.3,
+   "zl": 0.2,
+   "pair": "R+brec",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-005"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.3,
+   "vf": 0.3,
+   "zl": 0.4,
+   "pair": "Qc+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-006"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "D+BR",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-007"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.3,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.3,
+   "zl": 0.2,
+   "pair": "xD+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-008"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.3,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.4,
+   "pair": "D+BR",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-009"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.5,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.3,
+   "zl": 0.2,
+   "pair": "R+brec",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-010"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.3,
+   "R": 1.5,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "xD+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-011"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.5,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-012"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "R+Qr",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-013"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.3,
+   "R": 3.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.4,
+   "pair": "Qc+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-014"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.3,
+   "R": 3.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.4,
+   "pair": "R+Qr",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-015"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.5,
+   "R": 1.5,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "xD+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-016"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.3,
+   "R": 3.0,
+   "B_frac": 0.3,
+   "vf": 0.3,
+   "zl": 0.4,
+   "pair": "std",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-017"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.3,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.4,
+   "pair": "R+brec",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-018"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.3,
+   "R": 1.5,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "Qc+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-019"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.3,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.4,
+   "pair": "std",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-020"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "R+brec",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-021"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.5,
+   "R": 5.0,
+   "B_frac": 0.3,
+   "vf": 0.3,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-022"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.3,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.3,
+   "zl": 0.4,
+   "pair": "R+brec",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-023"
+  },
+  {
+   "family": "light",
+   "N": 25,
+   "jf_frac": 0.5,
+   "R": 3.0,
+   "B_frac": 0.3,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "R+brec",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-024"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.5,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.3,
+   "zl": 0.4,
+   "pair": "R+Qr",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-025"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.5,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "xD+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-026"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.5,
+   "R": 3.0,
+   "B_frac": 0.3,
+   "vf": 1.0,
+   "zl": 0.2,
+   "pair": "Qc+B",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-027"
+  },
+  {
+   "family": "light",
+   "N": 15,
+   "jf_frac": 0.5,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 1.0,
+   "zl": 0.4,
+   "pair": "R+Qr",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-028"
+  },
+  {
+   "family": "light",
+   "N": 35,
+   "jf_frac": 0.5,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "R+BR",
+   "P": 8.0,
+   "draws": [],
+   "id": "light-029"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 2.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-000"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.4,
+   "R": 6.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-001"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.6,
+   "R": 2.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-002"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.6,
+   "R": 4.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-003"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.6,
+   "R": 2.0,
+   "B_frac": 0.4,
+   "vf": 0.5,
+   "zl": 0.2,
+   "pair": "R+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-004"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.4,
+   "R": 2.0,
+   "B_frac": 0.4,
+   "vf": 0.5,
+   "zl": 0.4,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-005"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.4,
+   "R": 2.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-006"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 6.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "rec+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-007"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.6,
+   "R": 6.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-008"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.6,
+   "R": 4.0,
+   "B_frac": 0.4,
+   "vf": 0.5,
+   "zl": 0.4,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-009"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.4,
+   "R": 4.0,
+   "B_frac": 0.6,
+   "vf": 0.5,
+   "zl": 0.4,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-010"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.6,
+   "R": 4.0,
+   "B_frac": 0.6,
+   "vf": 0.5,
+   "zl": 0.4,
+   "pair": "xD+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-011"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.6,
+   "R": 2.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-012"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.6,
+   "R": 6.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-013"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 4.0,
+   "B_frac": 0.4,
+   "vf": 0.5,
+   "zl": 0.4,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-014"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 4.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-015"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.6,
+   "R": 6.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "Tst+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-016"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.6,
+   "R": 6.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-017"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.4,
+   "R": 4.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "Qc+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-018"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 4.0,
+   "B_frac": 0.6,
+   "vf": 0.5,
+   "zl": 0.2,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-019"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.6,
+   "R": 4.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "rec+B",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-020"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 6.0,
+   "B_frac": 0.4,
+   "vf": 0.5,
+   "zl": 0.2,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-021"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 4.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "R+Qr",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-022"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.6,
+   "R": 2.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-023"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 6.0,
+   "B_frac": 0.4,
+   "vf": 0.5,
+   "zl": 0.4,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-024"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 2.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-025"
+  },
+  {
+   "family": "polar",
+   "N": 35,
+   "jf_frac": 0.4,
+   "R": 4.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "std",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-026"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.6,
+   "R": 6.0,
+   "B_frac": 0.6,
+   "vf": 0.0,
+   "zl": 0.4,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-027"
+  },
+  {
+   "family": "polar",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 4.0,
+   "B_frac": 0.4,
+   "vf": 0.0,
+   "zl": 0.2,
+   "pair": "R+brec",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-028"
+  },
+  {
+   "family": "polar",
+   "N": 15,
+   "jf_frac": 0.6,
+   "R": 4.0,
+   "B_frac": 0.6,
+   "vf": 0.5,
+   "zl": 0.2,
+   "pair": "D+BR",
+   "P": 1.01325,
+   "draws": [],
+   "id": "polar-029"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.2,
+   "vf": 0.0,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 1.4,
+   "pair": "D+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-000"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.7,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 0.7,
+   "pair": "R+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-001"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.2,
+   "vf": 0.0,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 0.7,
+   "pair": "std",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-002"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.35,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "Qc+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-003"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.4,
+   "R": 1.5,
+   "B_frac": 0.25,
+   "vf": 0.7,
+   "ncuts": 5,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "R+Qr",
+   "P": 2.0,
+   "draws": [
+    [
+     0.3,
+     0.12
+    ],
+    [
+     0.45,
+     0.12
+    ]
+   ],
+   "id": "petro-004"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.35,
+   "vf": 0.0,
+   "ncuts": 12,
+   "t_lo": 60.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "rec+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-005"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 1.5,
+   "B_frac": 0.2,
+   "vf": 0.7,
+   "ncuts": 5,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-006"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.15,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "D+BR",
+   "P": 1.5,
+   "draws": [
+    [
+     0.3,
+     0.18
+    ],
+    [
+     0.45,
+     0.12
+    ]
+   ],
+   "id": "petro-007"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.25,
+   "vf": 0.7,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "Qc+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.18
+    ]
+   ],
+   "id": "petro-008"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "ncuts": 5,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "xD+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-009"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.7,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "xD+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-010"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.2,
+   "vf": 0.0,
+   "ncuts": 12,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "rec+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-011"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.7,
+   "ncuts": 9,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "R+Qr",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-012"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.25,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 0.7,
+   "pair": "D+BR",
+   "P": 1.5,
+   "draws": [
+    [
+     0.7,
+     0.18
+    ],
+    [
+     0.7,
+     0.18
+    ]
+   ],
+   "id": "petro-013"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "Qc+B",
+   "P": 2.0,
+   "draws": [
+    [
+     0.3,
+     0.12
+    ],
+    [
+     0.45,
+     0.08
+    ]
+   ],
+   "id": "petro-014"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.2,
+   "vf": 0.7,
+   "ncuts": 7,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "R+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-015"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.35,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "R+Qr",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-016"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.15,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "std",
+   "P": 2.0,
+   "draws": [
+    [
+     0.3,
+     0.12
+    ]
+   ],
+   "id": "petro-017"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "R+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-018"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.15,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "R+BR",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.08
+    ]
+   ],
+   "id": "petro-019"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.2,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 0.7,
+   "pair": "rec+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-020"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.2,
+   "vf": 0.7,
+   "ncuts": 5,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 0.7,
+   "pair": "rec+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-021"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "Tst+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-022"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.25,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "Qc+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.6,
+     0.18
+    ]
+   ],
+   "id": "petro-023"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.2,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "Tst+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-024"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.15,
+   "vf": 0.4,
+   "ncuts": 5,
+   "t_lo": 60.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "R+Qr",
+   "P": 1.5,
+   "draws": [
+    [
+     0.7,
+     0.08
+    ]
+   ],
+   "id": "petro-025"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "R+Qr",
+   "P": 2.0,
+   "draws": [
+    [
+     0.6,
+     0.08
+    ],
+    [
+     0.3,
+     0.18
+    ]
+   ],
+   "id": "petro-026"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.15,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "std",
+   "P": 2.0,
+   "draws": [
+    [
+     0.3,
+     0.18
+    ]
+   ],
+   "id": "petro-027"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.35,
+   "vf": 0.4,
+   "ncuts": 7,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "R+brec",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-028"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.25,
+   "vf": 0.7,
+   "ncuts": 5,
+   "t_lo": 120.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "R+BR",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.12
+    ]
+   ],
+   "id": "petro-029"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.15,
+   "vf": 0.4,
+   "ncuts": 7,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "Qc+B",
+   "P": 2.0,
+   "draws": [
+    [
+     0.45,
+     0.08
+    ]
+   ],
+   "id": "petro-030"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.7,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "D+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-031"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.2,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "D+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-032"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.2,
+   "vf": 0.7,
+   "ncuts": 5,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 0.7,
+   "pair": "D+BR",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-033"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "rec+B",
+   "P": 2.0,
+   "draws": [
+    [
+     0.45,
+     0.08
+    ],
+    [
+     0.7,
+     0.18
+    ]
+   ],
+   "id": "petro-034"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.2,
+   "vf": 0.0,
+   "ncuts": 5,
+   "t_lo": 120.0,
+   "t_hi": 500.0,
+   "curve": 0.7,
+   "pair": "R+Qr",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-035"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.25,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "std",
+   "P": 2.0,
+   "draws": [
+    [
+     0.6,
+     0.12
+    ],
+    [
+     0.3,
+     0.08
+    ]
+   ],
+   "id": "petro-036"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "ncuts": 5,
+   "t_lo": 120.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "rec+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-037"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 1.5,
+   "B_frac": 0.35,
+   "vf": 0.4,
+   "ncuts": 9,
+   "t_lo": 120.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "R+brec",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-038"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.3,
+     0.08
+    ]
+   ],
+   "id": "petro-039"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.35,
+   "vf": 0.7,
+   "ncuts": 9,
+   "t_lo": 120.0,
+   "t_hi": 500.0,
+   "curve": 0.7,
+   "pair": "R+Qr",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-040"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.15,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.6,
+     0.18
+    ]
+   ],
+   "id": "petro-041"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.15,
+   "vf": 0.0,
+   "ncuts": 9,
+   "t_lo": 120.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "std",
+   "P": 1.5,
+   "draws": [
+    [
+     0.6,
+     0.12
+    ],
+    [
+     0.7,
+     0.18
+    ]
+   ],
+   "id": "petro-042"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.15,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 120.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "R+Qr",
+   "P": 1.5,
+   "draws": [
+    [
+     0.7,
+     0.12
+    ],
+    [
+     0.7,
+     0.12
+    ]
+   ],
+   "id": "petro-043"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "R+Qr",
+   "P": 2.0,
+   "draws": [
+    [
+     0.45,
+     0.08
+    ],
+    [
+     0.6,
+     0.18
+    ]
+   ],
+   "id": "petro-044"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.15,
+   "vf": 0.7,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "D+BR",
+   "P": 1.5,
+   "draws": [
+    [
+     0.6,
+     0.18
+    ],
+    [
+     0.3,
+     0.08
+    ]
+   ],
+   "id": "petro-045"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 0.7,
+   "pair": "Qc+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-046"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.7,
+   "ncuts": 5,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 1.4,
+   "pair": "std",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-047"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "ncuts": 12,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "D+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-048"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 1.4,
+   "pair": "rec+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.3,
+     0.08
+    ]
+   ],
+   "id": "petro-049"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.25,
+   "vf": 0.0,
+   "ncuts": 12,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "R+BR",
+   "P": 1.5,
+   "draws": [
+    [
+     0.3,
+     0.08
+    ]
+   ],
+   "id": "petro-050"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.4,
+   "R": 1.5,
+   "B_frac": 0.15,
+   "vf": 0.4,
+   "ncuts": 7,
+   "t_lo": 120.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.18
+    ],
+    [
+     0.45,
+     0.12
+    ]
+   ],
+   "id": "petro-051"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.15,
+   "vf": 0.4,
+   "ncuts": 7,
+   "t_lo": 60.0,
+   "t_hi": 400.0,
+   "curve": 0.7,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.6,
+     0.18
+    ],
+    [
+     0.6,
+     0.12
+    ]
+   ],
+   "id": "petro-052"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 1.5,
+   "B_frac": 0.2,
+   "vf": 0.0,
+   "ncuts": 12,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "D+BR",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-053"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.35,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "R+Qr",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-054"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.2,
+   "vf": 0.0,
+   "ncuts": 5,
+   "t_lo": 60.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-055"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.2,
+   "vf": 0.0,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "rec+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-056"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 1.4,
+   "pair": "std",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-057"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.08
+    ]
+   ],
+   "id": "petro-058"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.15,
+   "vf": 0.0,
+   "ncuts": 5,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 1.4,
+   "pair": "rec+B",
+   "P": 2.0,
+   "draws": [
+    [
+     0.7,
+     0.18
+    ]
+   ],
+   "id": "petro-059"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "ncuts": 9,
+   "t_lo": 60.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-060"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "Qc+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.18
+    ],
+    [
+     0.45,
+     0.12
+    ]
+   ],
+   "id": "petro-061"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.2,
+   "vf": 0.4,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "R+Qr",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-062"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.15,
+   "vf": 0.0,
+   "ncuts": 9,
+   "t_lo": 120.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "R+BR",
+   "P": 2.0,
+   "draws": [
+    [
+     0.6,
+     0.12
+    ]
+   ],
+   "id": "petro-063"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.35,
+   "vf": 0.7,
+   "ncuts": 9,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "Qc+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-064"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.35,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "xD+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-065"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.7,
+   "ncuts": 7,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "Qc+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.18
+    ]
+   ],
+   "id": "petro-066"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.15,
+   "vf": 0.7,
+   "ncuts": 5,
+   "t_lo": 120.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "std",
+   "P": 1.5,
+   "draws": [
+    [
+     0.3,
+     0.12
+    ]
+   ],
+   "id": "petro-067"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.25,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "D+BR",
+   "P": 2.0,
+   "draws": [
+    [
+     0.45,
+     0.18
+    ],
+    [
+     0.6,
+     0.12
+    ]
+   ],
+   "id": "petro-068"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.35,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "D+BR",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-069"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.7,
+   "R": 3.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 5,
+   "t_lo": 120.0,
+   "t_hi": 400.0,
+   "curve": 0.7,
+   "pair": "rec+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.12
+    ]
+   ],
+   "id": "petro-070"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 5,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 1.4,
+   "pair": "R+BR",
+   "P": 2.0,
+   "draws": [
+    [
+     0.7,
+     0.12
+    ],
+    [
+     0.6,
+     0.08
+    ]
+   ],
+   "id": "petro-071"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.25,
+   "vf": 0.7,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "rec+B",
+   "P": 2.0,
+   "draws": [
+    [
+     0.7,
+     0.18
+    ]
+   ],
+   "id": "petro-072"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.15,
+   "vf": 0.0,
+   "ncuts": 12,
+   "t_lo": 120.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "R+Qr",
+   "P": 2.0,
+   "draws": [
+    [
+     0.6,
+     0.18
+    ],
+    [
+     0.6,
+     0.08
+    ]
+   ],
+   "id": "petro-073"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "D+BR",
+   "P": 1.5,
+   "draws": [
+    [
+     0.7,
+     0.12
+    ]
+   ],
+   "id": "petro-074"
+  },
+  {
+   "family": "petro",
+   "N": 20,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.15,
+   "vf": 0.7,
+   "ncuts": 5,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.18
+    ]
+   ],
+   "id": "petro-075"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.0,
+   "ncuts": 5,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.4,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.45,
+     0.18
+    ],
+    [
+     0.45,
+     0.12
+    ]
+   ],
+   "id": "petro-076"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.35,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "R+BR",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-077"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.2,
+   "vf": 0.0,
+   "ncuts": 5,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "Qc+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-078"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "ncuts": 9,
+   "t_lo": 30.0,
+   "t_hi": 500.0,
+   "curve": 0.7,
+   "pair": "R+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-079"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.4,
+   "R": 5.0,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 5,
+   "t_lo": 120.0,
+   "t_hi": 500.0,
+   "curve": 1.4,
+   "pair": "R+BR",
+   "P": 1.5,
+   "draws": [
+    [
+     0.6,
+     0.08
+    ]
+   ],
+   "id": "petro-080"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.55,
+   "R": 3.0,
+   "B_frac": 0.15,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 0.7,
+   "pair": "Tst+B",
+   "P": 1.5,
+   "draws": [
+    [
+     0.7,
+     0.12
+    ]
+   ],
+   "id": "petro-081"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.35,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "Qc+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-082"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.35,
+   "vf": 0.0,
+   "ncuts": 7,
+   "t_lo": 60.0,
+   "t_hi": 300.0,
+   "curve": 0.7,
+   "pair": "Tst+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-083"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 1.5,
+   "B_frac": 0.25,
+   "vf": 0.4,
+   "ncuts": 7,
+   "t_lo": 120.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "std",
+   "P": 2.0,
+   "draws": [
+    [
+     0.6,
+     0.18
+    ],
+    [
+     0.7,
+     0.12
+    ]
+   ],
+   "id": "petro-084"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.7,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.0,
+   "pair": "D+BR",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-085"
+  },
+  {
+   "family": "petro",
+   "N": 15,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.35,
+   "vf": 0.7,
+   "ncuts": 7,
+   "t_lo": 30.0,
+   "t_hi": 300.0,
+   "curve": 1.0,
+   "pair": "xD+B",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-086"
+  },
+  {
+   "family": "petro",
+   "N": 30,
+   "jf_frac": 0.7,
+   "R": 1.5,
+   "B_frac": 0.5,
+   "vf": 0.0,
+   "ncuts": 12,
+   "t_lo": 120.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "D+BR",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-087"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.4,
+   "R": 3.0,
+   "B_frac": 0.5,
+   "vf": 0.4,
+   "ncuts": 7,
+   "t_lo": 60.0,
+   "t_hi": 500.0,
+   "curve": 1.0,
+   "pair": "std",
+   "P": 2.0,
+   "draws": [],
+   "id": "petro-088"
+  },
+  {
+   "family": "petro",
+   "N": 25,
+   "jf_frac": 0.55,
+   "R": 5.0,
+   "B_frac": 0.2,
+   "vf": 0.4,
+   "ncuts": 12,
+   "t_lo": 30.0,
+   "t_hi": 400.0,
+   "curve": 1.4,
+   "pair": "Qc+B",
+   "P": 1.5,
+   "draws": [],
+   "id": "petro-089"
+  }
+ ],
+ "rows": [
+  {
+   "id": "btx-000",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 2,
+   "direct_ok": true,
+   "direct_it": 7,
+   "direct_t": 0.168,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 7,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 7
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 7
+    },
+    "0.001": {
+     "ok": true,
+     "it": 7
+    }
+   },
+   "status": "ok",
+   "t_total": 0.99
+  },
+  {
+   "id": "btx-001",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 28,
+   "direct_ok": true,
+   "direct_it": 8,
+   "direct_t": 0.112,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 8,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 7
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 7
+    },
+    "0.001": {
+     "ok": true,
+     "it": 7
+    }
+   },
+   "status": "ok",
+   "t_total": 0.85
+  },
+  {
+   "id": "btx-002",
+   "family": "btx",
+   "pair": "D+BR",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 1,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.42,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 12
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 13
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 2.43
+  },
+  {
+   "id": "btx-003",
+   "family": "btx",
+   "pair": "Tst+B",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 2,
+   "direct_ok": true,
+   "direct_it": 6,
+   "direct_t": 0.069,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 6,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 6
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 6
+    },
+    "0.001": {
+     "ok": true,
+     "it": 6
+    }
+   },
+   "status": "ok",
+   "t_total": 0.5
+  },
+  {
+   "id": "btx-004",
+   "family": "btx",
+   "pair": "R+brec",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 72,
+   "direct_ok": false,
+   "direct_it": 1,
+   "direct_t": 0.019,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 1,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 1
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 1
+    },
+    "0.001": {
+     "ok": false,
+     "it": 1
+    }
+   },
+   "status": "ok",
+   "t_total": 0.73
+  },
+  {
+   "id": "btx-005",
+   "family": "btx",
+   "pair": "R+brec",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 21,
+   "direct_t": 0.728,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 21,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 21
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 21
+    },
+    "0.001": {
+     "ok": true,
+     "it": 21
+    }
+   },
+   "status": "ok",
+   "t_total": 3.04
+  },
+  {
+   "id": "btx-006",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 2,
+   "direct_ok": true,
+   "direct_it": 5,
+   "direct_t": 0.114,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 5,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 5
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 5
+    },
+    "0.001": {
+     "ok": true,
+     "it": 5
+    }
+   },
+   "status": "ok",
+   "t_total": 0.75
+  },
+  {
+   "id": "btx-007",
+   "family": "btx",
+   "pair": "R+brec",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 18,
+   "direct_t": 0.344,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 18,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 18
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 16
+    },
+    "0.001": {
+     "ok": true,
+     "it": 16
+    }
+   },
+   "status": "ok",
+   "t_total": 1.76
+  },
+  {
+   "id": "btx-008",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 10,
+   "direct_t": 0.201,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 10,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 10
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 10
+    },
+    "0.001": {
+     "ok": true,
+     "it": 10
+    }
+   },
+   "status": "ok",
+   "t_total": 1.2
+  },
+  {
+   "id": "btx-009",
+   "family": "btx",
+   "pair": "std",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 24,
+   "direct_t": 0.842,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 24,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 24
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 23
+    },
+    "0.001": {
+     "ok": true,
+     "it": 24
+    }
+   },
+   "status": "ok",
+   "t_total": 4.7
+  },
+  {
+   "id": "btx-010",
+   "family": "btx",
+   "pair": "std",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 4,
+   "direct_t": 0.04,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 4,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 4
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 4
+    },
+    "0.001": {
+     "ok": true,
+     "it": 4
+    }
+   },
+   "status": "ok",
+   "t_total": 0.37
+  },
+  {
+   "id": "btx-011",
+   "family": "btx",
+   "pair": "rec+B",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 45,
+   "direct_ok": true,
+   "direct_it": 8,
+   "direct_t": 0.07,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 8,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 8
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 8
+    },
+    "0.001": {
+     "ok": true,
+     "it": 8
+    }
+   },
+   "status": "ok",
+   "t_total": 0.71
+  },
+  {
+   "id": "btx-012",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 21,
+   "direct_ok": true,
+   "direct_it": 10,
+   "direct_t": 0.312,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 10,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 11
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 11
+    },
+    "0.001": {
+     "ok": true,
+     "it": 11
+    }
+   },
+   "status": "ok",
+   "t_total": 2.12
+  },
+  {
+   "id": "btx-013",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 16,
+   "direct_ok": true,
+   "direct_it": 7,
+   "direct_t": 0.098,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 7,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 7
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 7
+    },
+    "0.001": {
+     "ok": true,
+     "it": 7
+    }
+   },
+   "status": "ok",
+   "t_total": 0.75
+  },
+  {
+   "id": "btx-014",
+   "family": "btx",
+   "pair": "rec+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 4,
+   "direct_ok": true,
+   "direct_it": 6,
+   "direct_t": 0.085,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 6,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 6
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 6
+    },
+    "0.001": {
+     "ok": true,
+     "it": 6
+    }
+   },
+   "status": "ok",
+   "t_total": 0.62
+  },
+  {
+   "id": "btx-015",
+   "family": "btx",
+   "pair": "R+brec",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 21,
+   "direct_t": 0.706,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 21,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 21
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 21
+    },
+    "0.001": {
+     "ok": true,
+     "it": 21
+    }
+   },
+   "status": "ok",
+   "t_total": 3.54
+  },
+  {
+   "id": "btx-016",
+   "family": "btx",
+   "pair": "xD+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 23,
+   "direct_t": 0.578,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 23,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 23
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 23
+    },
+    "0.001": {
+     "ok": true,
+     "it": 28
+    }
+   },
+   "status": "ok",
+   "t_total": 2.7
+  },
+  {
+   "id": "btx-017",
+   "family": "btx",
+   "pair": "Tst+B",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 44,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 0.596,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 59,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 1
+    }
+   },
+   "status": "ok",
+   "t_total": 2.35
+  },
+  {
+   "id": "btx-018",
+   "family": "btx",
+   "pair": "std",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 56,
+   "direct_ok": true,
+   "direct_it": 11,
+   "direct_t": 0.376,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 11,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 11
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 11
+    },
+    "0.001": {
+     "ok": true,
+     "it": 11
+    }
+   },
+   "status": "ok",
+   "t_total": 2.14
+  },
+  {
+   "id": "btx-019",
+   "family": "btx",
+   "pair": "Tst+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 8,
+   "direct_t": 0.106,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 8,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 8
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 7
+    },
+    "0.001": {
+     "ok": true,
+     "it": 7
+    }
+   },
+   "status": "ok",
+   "t_total": 0.74
+  },
+  {
+   "id": "btx-020",
+   "family": "btx",
+   "pair": "Tst+B",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 12,
+   "direct_ok": true,
+   "direct_it": 6,
+   "direct_t": 0.061,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 6,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 6
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 6
+    },
+    "0.001": {
+     "ok": true,
+     "it": 6
+    }
+   },
+   "status": "ok",
+   "t_total": 0.52
+  },
+  {
+   "id": "btx-021",
+   "family": "btx",
+   "pair": "Tst+B",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 7,
+   "direct_t": 0.218,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 7,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 7
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 7
+    },
+    "0.001": {
+     "ok": true,
+     "it": 7
+    }
+   },
+   "status": "ok",
+   "t_total": 1.35
+  },
+  {
+   "id": "btx-022",
+   "family": "btx",
+   "pair": "R+brec",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "btx-023",
+   "family": "btx",
+   "pair": "std",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 16,
+   "direct_ok": true,
+   "direct_it": 6,
+   "direct_t": 0.054,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 6,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 6
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 6
+    },
+    "0.001": {
+     "ok": true,
+     "it": 6
+    }
+   },
+   "status": "ok",
+   "t_total": 0.47
+  },
+  {
+   "id": "btx-024",
+   "family": "btx",
+   "pair": "R+Qr",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "btx-025",
+   "family": "btx",
+   "pair": "rec+B",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 45,
+   "direct_ok": true,
+   "direct_it": 10,
+   "direct_t": 0.096,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 10,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 10
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 10
+    },
+    "0.001": {
+     "ok": true,
+     "it": 10
+    }
+   },
+   "status": "ok",
+   "t_total": 0.6
+  },
+  {
+   "id": "btx-026",
+   "family": "btx",
+   "pair": "std",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 5,
+   "direct_t": 0.044,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 5,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 5
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 5
+    },
+    "0.001": {
+     "ok": true,
+     "it": 5
+    }
+   },
+   "status": "ok",
+   "t_total": 0.41
+  },
+  {
+   "id": "btx-027",
+   "family": "btx",
+   "pair": "R+BR",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 69,
+   "direct_ok": true,
+   "direct_it": 18,
+   "direct_t": 0.304,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 18,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 18
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 18
+    },
+    "0.001": {
+     "ok": true,
+     "it": 18
+    }
+   },
+   "status": "ok",
+   "t_total": 1.52
+  },
+  {
+   "id": "btx-028",
+   "family": "btx",
+   "pair": "R+brec",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 18,
+   "direct_ok": true,
+   "direct_it": 16,
+   "direct_t": 0.272,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 16,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 16
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 16
+    },
+    "0.001": {
+     "ok": true,
+     "it": 16
+    }
+   },
+   "status": "ok",
+   "t_total": 1.35
+  },
+  {
+   "id": "btx-029",
+   "family": "btx",
+   "pair": "R+BR",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 61,
+   "direct_ok": true,
+   "direct_it": 14,
+   "direct_t": 0.286,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 14,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 15
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 14
+    },
+    "0.001": {
+     "ok": true,
+     "it": 14
+    }
+   },
+   "status": "ok",
+   "t_total": 1.43
+  },
+  {
+   "id": "btx-030",
+   "family": "btx",
+   "pair": "R+Qr",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 105,
+   "direct_ok": true,
+   "direct_it": 14,
+   "direct_t": 0.328,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 14,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 15
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 14
+    },
+    "0.001": {
+     "ok": true,
+     "it": 14
+    }
+   },
+   "status": "ok",
+   "t_total": 1.97
+  },
+  {
+   "id": "btx-031",
+   "family": "btx",
+   "pair": "R+Qr",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 102,
+   "direct_ok": true,
+   "direct_it": 15,
+   "direct_t": 0.34,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 15,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 15
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 15
+    },
+    "0.001": {
+     "ok": true,
+     "it": 15
+    }
+   },
+   "status": "ok",
+   "t_total": 1.81
+  },
+  {
+   "id": "btx-032",
+   "family": "btx",
+   "pair": "R+Qr",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 48,
+   "direct_ok": true,
+   "direct_it": 17,
+   "direct_t": 0.602,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 17,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 17
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 17
+    },
+    "0.001": {
+     "ok": true,
+     "it": 17
+    }
+   },
+   "status": "ok",
+   "t_total": 2.86
+  },
+  {
+   "id": "btx-033",
+   "family": "btx",
+   "pair": "R+brec",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 17,
+   "direct_t": 0.284,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 17,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 17
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 17
+    },
+    "0.001": {
+     "ok": true,
+     "it": 17
+    }
+   },
+   "status": "ok",
+   "t_total": 1.42
+  },
+  {
+   "id": "btx-034",
+   "family": "btx",
+   "pair": "R+BR",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 58,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.212,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 13
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 13
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 1.11
+  },
+  {
+   "id": "btx-035",
+   "family": "btx",
+   "pair": "R+BR",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 104,
+   "direct_ok": true,
+   "direct_it": 18,
+   "direct_t": 0.438,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 18,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 17
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 17
+    },
+    "0.001": {
+     "ok": true,
+     "it": 16
+    }
+   },
+   "status": "ok",
+   "t_total": 2.3
+  },
+  {
+   "id": "btx-036",
+   "family": "btx",
+   "pair": "R+brec",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 67,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.228,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 13
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 13
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 1.38
+  },
+  {
+   "id": "btx-037",
+   "family": "btx",
+   "pair": "R+BR",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 70,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.33,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 13
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 13
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 1.79
+  },
+  {
+   "id": "btx-038",
+   "family": "btx",
+   "pair": "R+Qr",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 53,
+   "direct_ok": true,
+   "direct_it": 15,
+   "direct_t": 0.277,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 15,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 15
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 15
+    },
+    "0.001": {
+     "ok": true,
+     "it": 15
+    }
+   },
+   "status": "ok",
+   "t_total": 1.38
+  },
+  {
+   "id": "btx-039",
+   "family": "btx",
+   "pair": "Tst+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 20,
+   "direct_t": 0.515,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 20,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 20
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 25
+    },
+    "0.001": {
+     "ok": true,
+     "it": 24
+    }
+   },
+   "status": "ok",
+   "t_total": 3.12
+  },
+  {
+   "id": "btx-040",
+   "family": "btx",
+   "pair": "xD+B",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "btx-041",
+   "family": "btx",
+   "pair": "D+BR",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 15,
+   "direct_ok": true,
+   "direct_it": 5,
+   "direct_t": 0.093,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 5,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 5
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 6
+    },
+    "0.001": {
+     "ok": true,
+     "it": 5
+    }
+   },
+   "status": "ok",
+   "t_total": 0.56
+  },
+  {
+   "id": "btx-042",
+   "family": "btx",
+   "pair": "D+BR",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 2,
+   "direct_ok": true,
+   "direct_it": 11,
+   "direct_t": 0.248,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 11,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 11
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 14
+    },
+    "0.001": {
+     "ok": true,
+     "it": 10
+    }
+   },
+   "status": "ok",
+   "t_total": 1.66
+  },
+  {
+   "id": "btx-043",
+   "family": "btx",
+   "pair": "rec+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "btx-044",
+   "family": "btx",
+   "pair": "R+BR",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 22,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.14,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 14
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 13
+    },
+    "0.001": {
+     "ok": true,
+     "it": 14
+    }
+   },
+   "status": "ok",
+   "t_total": 0.94
+  },
+  {
+   "id": "btx-045",
+   "family": "btx",
+   "pair": "D+BR",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 14,
+   "direct_ok": true,
+   "direct_it": 10,
+   "direct_t": 0.124,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 10,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 10
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 10
+    },
+    "0.001": {
+     "ok": true,
+     "it": 10
+    }
+   },
+   "status": "ok",
+   "t_total": 0.77
+  },
+  {
+   "id": "btx-046",
+   "family": "btx",
+   "pair": "xD+B",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 30,
+   "direct_ok": true,
+   "direct_it": 10,
+   "direct_t": 0.281,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 10,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 8
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 9
+    },
+    "0.001": {
+     "ok": true,
+     "it": 8
+    }
+   },
+   "status": "ok",
+   "t_total": 1.55
+  },
+  {
+   "id": "btx-047",
+   "family": "btx",
+   "pair": "rec+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 25,
+   "direct_ok": true,
+   "direct_it": 7,
+   "direct_t": 0.143,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 7,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 7
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 7
+    },
+    "0.001": {
+     "ok": true,
+     "it": 7
+    }
+   },
+   "status": "ok",
+   "t_total": 0.88
+  },
+  {
+   "id": "btx-048",
+   "family": "btx",
+   "pair": "std",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 30,
+   "direct_ok": true,
+   "direct_it": 7,
+   "direct_t": 0.156,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 7,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 7
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 7
+    },
+    "0.001": {
+     "ok": true,
+     "it": 7
+    }
+   },
+   "status": "ok",
+   "t_total": 0.97
+  },
+  {
+   "id": "btx-049",
+   "family": "btx",
+   "pair": "std",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 16,
+   "direct_ok": true,
+   "direct_it": 8,
+   "direct_t": 0.079,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 8,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 8
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 8
+    },
+    "0.001": {
+     "ok": true,
+     "it": 8
+    }
+   },
+   "status": "ok",
+   "t_total": 0.54
+  },
+  {
+   "id": "btx-050",
+   "family": "btx",
+   "pair": "R+Qr",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 125,
+   "direct_ok": true,
+   "direct_it": 16,
+   "direct_t": 0.481,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 16,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 16
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 16
+    },
+    "0.001": {
+     "ok": true,
+     "it": 16
+    }
+   },
+   "status": "ok",
+   "t_total": 2.52
+  },
+  {
+   "id": "btx-051",
+   "family": "btx",
+   "pair": "std",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 16,
+   "direct_ok": true,
+   "direct_it": 8,
+   "direct_t": 0.279,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 8,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 8
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 8
+    },
+    "0.001": {
+     "ok": true,
+     "it": 8
+    }
+   },
+   "status": "ok",
+   "t_total": 1.53
+  },
+  {
+   "id": "btx-052",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 14,
+   "direct_ok": true,
+   "direct_it": 11,
+   "direct_t": 0.314,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 11,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 11
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 12
+    },
+    "0.001": {
+     "ok": true,
+     "it": 11
+    }
+   },
+   "status": "ok",
+   "t_total": 2.02
+  },
+  {
+   "id": "btx-053",
+   "family": "btx",
+   "pair": "Tst+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 20,
+   "direct_t": 0.57,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 20,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 21
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 20
+    },
+    "0.001": {
+     "ok": true,
+     "it": 21
+    }
+   },
+   "status": "ok",
+   "t_total": 3.07
+  },
+  {
+   "id": "btx-054",
+   "family": "btx",
+   "pair": "xD+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 7,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 0.915,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 40,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 5.79
+  },
+  {
+   "id": "btx-055",
+   "family": "btx",
+   "pair": "R+Qr",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 106,
+   "direct_ok": true,
+   "direct_it": 15,
+   "direct_t": 0.445,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 15,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 15
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 15
+    },
+    "0.001": {
+     "ok": true,
+     "it": 15
+    }
+   },
+   "status": "ok",
+   "t_total": 1.98
+  },
+  {
+   "id": "btx-056",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 14,
+   "direct_t": 0.307,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 14,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 14
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 16
+    },
+    "0.001": {
+     "ok": true,
+     "it": 15
+    }
+   },
+   "status": "ok",
+   "t_total": 1.96
+  },
+  {
+   "id": "btx-057",
+   "family": "btx",
+   "pair": "R+BR",
+   "N": 40,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 142,
+   "direct_ok": true,
+   "direct_it": 12,
+   "direct_t": 0.407,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 12,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 12
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 12
+    },
+    "0.001": {
+     "ok": true,
+     "it": 12
+    }
+   },
+   "status": "ok",
+   "t_total": 2.11
+  },
+  {
+   "id": "btx-058",
+   "family": "btx",
+   "pair": "Qc+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 9,
+   "direct_t": 0.193,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 9,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 9
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 9
+    },
+    "0.001": {
+     "ok": true,
+     "it": 9
+    }
+   },
+   "status": "ok",
+   "t_total": 1.21
+  },
+  {
+   "id": "btx-059",
+   "family": "btx",
+   "pair": "D+BR",
+   "N": 12,
+   "draws": 0,
+   "nC": 2,
+   "ref_method": "newton",
+   "sat0": 14,
+   "direct_ok": true,
+   "direct_it": 7,
+   "direct_t": 0.066,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 7,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 7
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 7
+    },
+    "0.001": {
+     "ok": true,
+     "it": 7
+    }
+   },
+   "status": "ok",
+   "t_total": 0.52
+  },
+  {
+   "id": "light-000",
+   "family": "light",
+   "pair": "R+brec",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 194,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.499,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 40,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 15
+    },
+    "0.001": {
+     "ok": true,
+     "it": 17
+    }
+   },
+   "status": "ok",
+   "t_total": 7.51
+  },
+  {
+   "id": "light-001",
+   "family": "light",
+   "pair": "R+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 92,
+   "direct_ok": true,
+   "direct_it": 26,
+   "direct_t": 0.642,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 26,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 35
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 25
+    },
+    "0.001": {
+     "ok": true,
+     "it": 29
+    }
+   },
+   "status": "ok",
+   "t_total": 3.81
+  },
+  {
+   "id": "light-002",
+   "family": "light",
+   "pair": "R+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 112,
+   "direct_ok": true,
+   "direct_it": 18,
+   "direct_t": 0.396,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 18,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 18
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 17
+    },
+    "0.001": {
+     "ok": true,
+     "it": 20
+    }
+   },
+   "status": "ok",
+   "t_total": 2.69
+  },
+  {
+   "id": "light-003",
+   "family": "light",
+   "pair": "R+BR",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 57,
+   "direct_ok": true,
+   "direct_it": 12,
+   "direct_t": 0.277,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 12,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 12
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 12
+    },
+    "0.001": {
+     "ok": true,
+     "it": 12
+    }
+   },
+   "status": "ok",
+   "t_total": 1.18
+  },
+  {
+   "id": "light-004",
+   "family": "light",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.266,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 13
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 13
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 1.77
+  },
+  {
+   "id": "light-005",
+   "family": "light",
+   "pair": "R+brec",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 127,
+   "direct_ok": true,
+   "direct_it": 19,
+   "direct_t": 0.46,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 19,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 19
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 19
+    },
+    "0.001": {
+     "ok": true,
+     "it": 19
+    }
+   },
+   "status": "ok",
+   "t_total": 2.56
+  },
+  {
+   "id": "light-006",
+   "family": "light",
+   "pair": "Qc+B",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 83,
+   "direct_ok": true,
+   "direct_it": 16,
+   "direct_t": 0.518,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 16,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 15
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 15
+    },
+    "0.001": {
+     "ok": true,
+     "it": 16
+    }
+   },
+   "status": "ok",
+   "t_total": 2.78
+  },
+  {
+   "id": "light-007",
+   "family": "light",
+   "pair": "D+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 58,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.314,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 13
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 14
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 1.93
+  },
+  {
+   "id": "light-008",
+   "family": "light",
+   "pair": "xD+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 17,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 0.572,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 50,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 3.79
+  },
+  {
+   "id": "light-009",
+   "family": "light",
+   "pair": "D+BR",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 128,
+   "direct_ok": true,
+   "direct_it": 39,
+   "direct_t": 1.528,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 39,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 48
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 39
+    },
+    "0.001": {
+     "ok": true,
+     "it": 37
+    }
+   },
+   "status": "ok",
+   "t_total": 9.45
+  },
+  {
+   "id": "light-010",
+   "family": "light",
+   "pair": "R+brec",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 142,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 2.055,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 40,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 10.36
+  },
+  {
+   "id": "light-011",
+   "family": "light",
+   "pair": "xD+B",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 107,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.213,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "homotopy",
+   "full_it": 73,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 9.41
+  },
+  {
+   "id": "light-012",
+   "family": "light",
+   "pair": "Tst+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 6,
+   "direct_ok": false,
+   "direct_it": 10,
+   "direct_t": 0.207,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 10,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 11
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 11
+    },
+    "0.001": {
+     "ok": false,
+     "it": 10
+    }
+   },
+   "status": "ok",
+   "t_total": 1.93
+  },
+  {
+   "id": "light-013",
+   "family": "light",
+   "pair": "R+Qr",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 117,
+   "direct_ok": true,
+   "direct_it": 18,
+   "direct_t": 0.637,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 18,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 18
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 18
+    },
+    "0.001": {
+     "ok": true,
+     "it": 18
+    }
+   },
+   "status": "ok",
+   "t_total": 2.68
+  },
+  {
+   "id": "light-014",
+   "family": "light",
+   "pair": "Qc+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 53,
+   "direct_ok": true,
+   "direct_it": 10,
+   "direct_t": 0.14,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 10,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 10
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 10
+    },
+    "0.001": {
+     "ok": true,
+     "it": 10
+    }
+   },
+   "status": "ok",
+   "t_total": 0.98
+  },
+  {
+   "id": "light-015",
+   "family": "light",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 60,
+   "direct_ok": true,
+   "direct_it": 11,
+   "direct_t": 0.27,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 11,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 11
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 11
+    },
+    "0.001": {
+     "ok": true,
+     "it": 11
+    }
+   },
+   "status": "ok",
+   "t_total": 1.41
+  },
+  {
+   "id": "light-016",
+   "family": "light",
+   "pair": "xD+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 7,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.319,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "homotopy",
+   "full_it": 59,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 6.29
+  },
+  {
+   "id": "light-017",
+   "family": "light",
+   "pair": "std",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 106,
+   "direct_ok": true,
+   "direct_it": 34,
+   "direct_t": 1.076,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 34,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 43
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 36
+    },
+    "0.001": {
+     "ok": true,
+     "it": 42
+    }
+   },
+   "status": "ok",
+   "t_total": 7.1
+  },
+  {
+   "id": "light-018",
+   "family": "light",
+   "pair": "R+brec",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 147,
+   "direct_ok": false,
+   "direct_it": 56,
+   "direct_t": 1.652,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 56,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 45
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 37
+    },
+    "0.001": {
+     "ok": false,
+     "it": 88
+    }
+   },
+   "status": "ok",
+   "t_total": 11.25
+  },
+  {
+   "id": "light-019",
+   "family": "light",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 58,
+   "direct_ok": true,
+   "direct_it": 20,
+   "direct_t": 0.546,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 20,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 19
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 21
+    },
+    "0.001": {
+     "ok": true,
+     "it": 19
+    }
+   },
+   "status": "ok",
+   "t_total": 3.02
+  },
+  {
+   "id": "light-020",
+   "family": "light",
+   "pair": "std",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 50,
+   "direct_ok": true,
+   "direct_it": 11,
+   "direct_t": 0.138,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 11,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 12
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 11
+    },
+    "0.001": {
+     "ok": true,
+     "it": 12
+    }
+   },
+   "status": "ok",
+   "t_total": 0.93
+  },
+  {
+   "id": "light-021",
+   "family": "light",
+   "pair": "R+brec",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 28,
+   "direct_ok": true,
+   "direct_it": 20,
+   "direct_t": 0.505,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 20,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 20
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 20
+    },
+    "0.001": {
+     "ok": true,
+     "it": 20
+    }
+   },
+   "status": "ok",
+   "t_total": 2.97
+  },
+  {
+   "id": "light-022",
+   "family": "light",
+   "pair": "Tst+B",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 11,
+   "direct_ok": true,
+   "direct_it": 30,
+   "direct_t": 1.239,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 30,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 33
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 38
+    },
+    "0.001": {
+     "ok": true,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 7.78
+  },
+  {
+   "id": "light-023",
+   "family": "light",
+   "pair": "R+brec",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 87,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.186,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 13
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 13
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 1.04
+  },
+  {
+   "id": "light-024",
+   "family": "light",
+   "pair": "R+brec",
+   "N": 25,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 139,
+   "direct_ok": true,
+   "direct_it": 19,
+   "direct_t": 0.472,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 19,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 19
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 19
+    },
+    "0.001": {
+     "ok": true,
+     "it": 19
+    }
+   },
+   "status": "ok",
+   "t_total": 2.67
+  },
+  {
+   "id": "light-025",
+   "family": "light",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 64,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.175,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 13
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 13
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 1.12
+  },
+  {
+   "id": "light-026",
+   "family": "light",
+   "pair": "xD+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 15,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 0.586,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 81,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": true,
+     "it": 12
+    }
+   },
+   "status": "ok",
+   "t_total": 3.9
+  },
+  {
+   "id": "light-027",
+   "family": "light",
+   "pair": "Qc+B",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 39,
+   "direct_ok": true,
+   "direct_it": 23,
+   "direct_t": 0.708,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 23,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 35
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 32
+    },
+    "0.001": {
+     "ok": true,
+     "it": 32
+    }
+   },
+   "status": "ok",
+   "t_total": 6.13
+  },
+  {
+   "id": "light-028",
+   "family": "light",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 60,
+   "direct_ok": true,
+   "direct_it": 14,
+   "direct_t": 0.31,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 14,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 14
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 14
+    },
+    "0.001": {
+     "ok": true,
+     "it": 14
+    }
+   },
+   "status": "ok",
+   "t_total": 1.59
+  },
+  {
+   "id": "light-029",
+   "family": "light",
+   "pair": "R+BR",
+   "N": 35,
+   "draws": 0,
+   "nC": 3,
+   "ref_method": "newton",
+   "sat0": 174,
+   "direct_ok": true,
+   "direct_it": 19,
+   "direct_t": 0.726,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 19,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 19
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 19
+    },
+    "0.001": {
+     "ok": true,
+     "it": 19
+    }
+   },
+   "status": "ok",
+   "t_total": 3.61
+  },
+  {
+   "id": "polar-000",
+   "family": "polar",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-001",
+   "family": "polar",
+   "pair": "R+BR",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-002",
+   "family": "polar",
+   "pair": "R+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "ref_method": "newton",
+   "sat0": 94,
+   "direct_ok": true,
+   "direct_it": 14,
+   "direct_t": 0.758,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 14,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 14
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 14
+    },
+    "0.001": {
+     "ok": true,
+     "it": 14
+    }
+   },
+   "status": "ok",
+   "t_total": 2.97
+  },
+  {
+   "id": "polar-003",
+   "family": "polar",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-004",
+   "family": "polar",
+   "pair": "R+BR",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "polar-005",
+   "family": "polar",
+   "pair": "R+brec",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-006",
+   "family": "polar",
+   "pair": "R+brec",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-007",
+   "family": "polar",
+   "pair": "rec+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-008",
+   "family": "polar",
+   "pair": "Tst+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "polar-009",
+   "family": "polar",
+   "pair": "Tst+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-010",
+   "family": "polar",
+   "pair": "Tst+B",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "ref_method": "newton",
+   "status": "ref_failed",
+   "error": "alt spec: ValueError('stage_temperature 325.564 K is outside the pure-component boiling points at 1.01325 bar "
+  },
+  {
+   "id": "polar-011",
+   "family": "polar",
+   "pair": "xD+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "ref_method": "newton",
+   "sat0": 199,
+   "direct_ok": false,
+   "direct_it": 1,
+   "direct_t": 0.033,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 1,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 1
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 1
+    },
+    "0.001": {
+     "ok": false,
+     "it": 1
+    }
+   },
+   "status": "ok",
+   "t_total": 3.69
+  },
+  {
+   "id": "polar-012",
+   "family": "polar",
+   "pair": "D+BR",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "polar-013",
+   "family": "polar",
+   "pair": "D+BR",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "polar-014",
+   "family": "polar",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-015",
+   "family": "polar",
+   "pair": "R+brec",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "ref_method": "newton",
+   "sat0": 112,
+   "direct_ok": false,
+   "direct_it": 23,
+   "direct_t": 0.877,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 23,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 25
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 36
+    },
+    "0.001": {
+     "ok": true,
+     "it": 27
+    }
+   },
+   "status": "ok",
+   "t_total": 5.42
+  },
+  {
+   "id": "polar-016",
+   "family": "polar",
+   "pair": "Tst+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-017",
+   "family": "polar",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "ref_method": "newton",
+   "sat0": 150,
+   "direct_ok": true,
+   "direct_it": 34,
+   "direct_t": 1.34,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 34,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 45
+    },
+    "0.001": {
+     "ok": true,
+     "it": 35
+    }
+   },
+   "status": "ok",
+   "t_total": 6.43
+  },
+  {
+   "id": "polar-018",
+   "family": "polar",
+   "pair": "Qc+B",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "ref_method": "newton",
+   "sat0": 247,
+   "direct_ok": true,
+   "direct_it": 34,
+   "direct_t": 1.393,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 34,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 35
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 37
+    },
+    "0.001": {
+     "ok": true,
+     "it": 48
+    }
+   },
+   "status": "ok",
+   "t_total": 8.44
+  },
+  {
+   "id": "polar-019",
+   "family": "polar",
+   "pair": "R+brec",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-020",
+   "family": "polar",
+   "pair": "rec+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "polar-021",
+   "family": "polar",
+   "pair": "D+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "ref_method": "newton",
+   "sat0": 56,
+   "direct_ok": true,
+   "direct_it": 26,
+   "direct_t": 0.78,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 26,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 28
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 27
+    },
+    "0.001": {
+     "ok": true,
+     "it": 24
+    }
+   },
+   "status": "ok",
+   "t_total": 5.74
+  },
+  {
+   "id": "polar-022",
+   "family": "polar",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-023",
+   "family": "polar",
+   "pair": "std",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-024",
+   "family": "polar",
+   "pair": "std",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-025",
+   "family": "polar",
+   "pair": "std",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-026",
+   "family": "polar",
+   "pair": "std",
+   "N": 35,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-027",
+   "family": "polar",
+   "pair": "D+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "ref_method": "newton",
+   "sat0": 159,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.296,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 69,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": true,
+     "it": 32
+    }
+   },
+   "status": "ok",
+   "t_total": 8.64
+  },
+  {
+   "id": "polar-028",
+   "family": "polar",
+   "pair": "R+brec",
+   "N": 25,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "polar-029",
+   "family": "polar",
+   "pair": "D+BR",
+   "N": 15,
+   "draws": 0,
+   "nC": 4,
+   "status": "ref_failed",
+   "error": "ValueError('could not broadcast input array from shape (0,) into shape (4,)')"
+  },
+  {
+   "id": "petro-000",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 30,
+   "draws": 0,
+   "nC": 9,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-001",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 15,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 194,
+   "direct_ok": true,
+   "direct_it": 21,
+   "direct_t": 0.541,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 21,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 28
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 22
+    },
+    "0.001": {
+     "ok": true,
+     "it": 16
+    }
+   },
+   "status": "ok",
+   "t_total": 3.13
+  },
+  {
+   "id": "petro-002",
+   "family": "petro",
+   "pair": "std",
+   "N": 20,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 341,
+   "direct_ok": true,
+   "direct_it": 29,
+   "direct_t": 1.191,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 29,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 33
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 36
+    },
+    "0.001": {
+     "ok": true,
+     "it": 30
+    }
+   },
+   "status": "ok",
+   "t_total": 6.6
+  },
+  {
+   "id": "petro-003",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 21,
+   "direct_ok": true,
+   "direct_it": 13,
+   "direct_t": 0.335,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 13,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 14
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 12
+    },
+    "0.001": {
+     "ok": true,
+     "it": 13
+    }
+   },
+   "status": "ok",
+   "t_total": 1.78
+  },
+  {
+   "id": "petro-004",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 20,
+   "draws": 2,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 75,
+   "direct_ok": true,
+   "direct_it": 26,
+   "direct_t": 0.864,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 26,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 28
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 26
+    },
+    "0.001": {
+     "ok": true,
+     "it": 24
+    }
+   },
+   "status": "ok",
+   "t_total": 4.34
+  },
+  {
+   "id": "petro-005",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 683,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 2.865,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "homotopy",
+   "full_it": 102,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 48
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 27.85
+  },
+  {
+   "id": "petro-006",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 5,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-007",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 15,
+   "draws": 2,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 155,
+   "direct_ok": false,
+   "direct_it": 42,
+   "direct_t": 0.996,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "draw continuation",
+   "full_it": 205,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 42
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 46
+    },
+    "0.001": {
+     "ok": true,
+     "it": 39
+    }
+   },
+   "status": "ok",
+   "t_total": 11.03
+  },
+  {
+   "id": "petro-008",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 1,
+   "nC": 9,
+   "ref_method": "draw continuation",
+   "sat0": 220,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 2.527,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "draw continuation",
+   "full_it": 269,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 31.87
+  },
+  {
+   "id": "petro-009",
+   "family": "petro",
+   "pair": "xD+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 40,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.313,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 40,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 9.98
+  },
+  {
+   "id": "petro-010",
+   "family": "petro",
+   "pair": "xD+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 7,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-011",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 643,
+   "direct_ok": false,
+   "direct_it": 73,
+   "direct_t": 5.885,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 73,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 70
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 75
+    },
+    "0.001": {
+     "ok": false,
+     "it": 64
+    }
+   },
+   "status": "ok",
+   "t_total": 33.84
+  },
+  {
+   "id": "petro-012",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 25,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 366,
+   "direct_ok": true,
+   "direct_it": 65,
+   "direct_t": 3.532,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 65,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 60
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 54
+    },
+    "0.001": {
+     "ok": true,
+     "it": 75
+    }
+   },
+   "status": "ok",
+   "t_total": 16.81
+  },
+  {
+   "id": "petro-013",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 20,
+   "draws": 2,
+   "nC": 12,
+   "ref_method": "draw continuation",
+   "sat0": 222,
+   "direct_ok": true,
+   "direct_it": 52,
+   "direct_t": 2.703,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 52,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 48
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 39
+    },
+    "0.001": {
+     "ok": true,
+     "it": 39
+    }
+   },
+   "status": "ok",
+   "t_total": 13.55
+  },
+  {
+   "id": "petro-014",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 30,
+   "draws": 2,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 162,
+   "direct_ok": true,
+   "direct_it": 49,
+   "direct_t": 2.393,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 49,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 42
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 43
+    },
+    "0.001": {
+     "ok": true,
+     "it": 47
+    }
+   },
+   "status": "ok",
+   "t_total": 11.62
+  },
+  {
+   "id": "petro-015",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 20,
+   "draws": 0,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 233,
+   "direct_ok": true,
+   "direct_it": 29,
+   "direct_t": 1.072,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 29,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 25
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 31
+    },
+    "0.001": {
+     "ok": true,
+     "it": 25
+    }
+   },
+   "status": "ok",
+   "t_total": 5.38
+  },
+  {
+   "id": "petro-016",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 25,
+   "draws": 0,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 266,
+   "direct_ok": true,
+   "direct_it": 60,
+   "direct_t": 2.663,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 60,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 67
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 74
+    },
+    "0.001": {
+     "ok": true,
+     "it": 57
+    }
+   },
+   "status": "ok",
+   "t_total": 13.85
+  },
+  {
+   "id": "petro-017",
+   "family": "petro",
+   "pair": "std",
+   "N": 25,
+   "draws": 1,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 244,
+   "direct_ok": true,
+   "direct_it": 36,
+   "direct_t": 1.356,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 36,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 34
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 44
+    },
+    "0.001": {
+     "ok": true,
+     "it": 46
+    }
+   },
+   "status": "ok",
+   "t_total": 8.0
+  },
+  {
+   "id": "petro-018",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 15,
+   "draws": 0,
+   "nC": 12,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-019",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 30,
+   "draws": 1,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 120,
+   "direct_ok": false,
+   "direct_it": 45,
+   "direct_t": 2.488,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 45,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 61
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 65
+    },
+    "0.001": {
+     "ok": false,
+     "it": 45
+    }
+   },
+   "status": "ok",
+   "t_total": 19.79
+  },
+  {
+   "id": "petro-020",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 452,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.732,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "homotopy",
+   "full_it": 75,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 43
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 55
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 13.82
+  },
+  {
+   "id": "petro-021",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 182,
+   "direct_ok": false,
+   "direct_it": 95,
+   "direct_t": 2.65,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 95,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 22
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 36
+    },
+    "0.001": {
+     "ok": false,
+     "it": 25
+    }
+   },
+   "status": "ok",
+   "t_total": 8.92
+  },
+  {
+   "id": "petro-022",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 72,
+   "direct_ok": false,
+   "direct_it": 27,
+   "direct_t": 1.902,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 68,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 30
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 50
+    },
+    "0.001": {
+     "ok": true,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 17.65
+  },
+  {
+   "id": "petro-023",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 20,
+   "draws": 1,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 93,
+   "direct_ok": true,
+   "direct_it": 38,
+   "direct_t": 1.261,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 38,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 51
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 39
+    },
+    "0.001": {
+     "ok": true,
+     "it": 38
+    }
+   },
+   "status": "ok",
+   "t_total": 7.33
+  },
+  {
+   "id": "petro-024",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 434,
+   "direct_ok": true,
+   "direct_it": 40,
+   "direct_t": 2.983,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 40,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 37
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 30
+    },
+    "0.001": {
+     "ok": true,
+     "it": 33
+    }
+   },
+   "status": "ok",
+   "t_total": 13.82
+  },
+  {
+   "id": "petro-025",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 20,
+   "draws": 1,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 119,
+   "direct_ok": true,
+   "direct_it": 52,
+   "direct_t": 1.286,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 52,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 65
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 59
+    },
+    "0.001": {
+     "ok": true,
+     "it": 57
+    }
+   },
+   "status": "ok",
+   "t_total": 7.37
+  },
+  {
+   "id": "petro-026",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 2,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 159,
+   "direct_ok": true,
+   "direct_it": 23,
+   "direct_t": 0.727,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 23,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 24
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 21
+    },
+    "0.001": {
+     "ok": true,
+     "it": 24
+    }
+   },
+   "status": "ok",
+   "t_total": 3.92
+  },
+  {
+   "id": "petro-027",
+   "family": "petro",
+   "pair": "std",
+   "N": 30,
+   "draws": 1,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 496,
+   "direct_ok": true,
+   "direct_it": 45,
+   "direct_t": 3.276,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 45,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 34
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 32
+    },
+    "0.001": {
+     "ok": true,
+     "it": 36
+    }
+   },
+   "status": "ok",
+   "t_total": 14.9
+  },
+  {
+   "id": "petro-028",
+   "family": "petro",
+   "pair": "R+brec",
+   "N": 25,
+   "draws": 0,
+   "nC": 7,
+   "ref_method": "newton",
+   "status": "skipped_spec"
+  },
+  {
+   "id": "petro-029",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 25,
+   "draws": 1,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 61,
+   "direct_ok": true,
+   "direct_it": 41,
+   "direct_t": 1.413,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 41,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 29
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 30
+    },
+    "0.001": {
+     "ok": true,
+     "it": 44
+    }
+   },
+   "status": "ok",
+   "t_total": 6.57
+  },
+  {
+   "id": "petro-030",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 1,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 156,
+   "direct_ok": true,
+   "direct_it": 33,
+   "direct_t": 1.339,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 33,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 35
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 28
+    },
+    "0.001": {
+     "ok": true,
+     "it": 34
+    }
+   },
+   "status": "ok",
+   "t_total": 6.6
+  },
+  {
+   "id": "petro-031",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 0,
+   "direct_ok": true,
+   "direct_it": 69,
+   "direct_t": 2.933,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 69,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 64
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 49
+    },
+    "0.001": {
+     "ok": true,
+     "it": 71
+    }
+   },
+   "status": "ok",
+   "t_total": 14.11
+  },
+  {
+   "id": "petro-032",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 20,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 439,
+   "direct_ok": true,
+   "direct_it": 24,
+   "direct_t": 1.072,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 24,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 25
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 24
+    },
+    "0.001": {
+     "ok": true,
+     "it": 24
+    }
+   },
+   "status": "ok",
+   "t_total": 5.93
+  },
+  {
+   "id": "petro-033",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 239,
+   "direct_ok": true,
+   "direct_it": 48,
+   "direct_t": 1.725,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 48,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 33
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 53
+    },
+    "0.001": {
+     "ok": true,
+     "it": 37
+    }
+   },
+   "status": "ok",
+   "t_total": 8.34
+  },
+  {
+   "id": "petro-034",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 15,
+   "draws": 2,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 139,
+   "direct_ok": true,
+   "direct_it": 59,
+   "direct_t": 2.166,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 59,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 46
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 47
+    },
+    "0.001": {
+     "ok": true,
+     "it": 53
+    }
+   },
+   "status": "ok",
+   "t_total": 10.83
+  },
+  {
+   "id": "petro-035",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 25,
+   "draws": 0,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 231,
+   "direct_ok": true,
+   "direct_it": 119,
+   "direct_t": 4.337,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 119,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 88
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 124
+    },
+    "0.001": {
+     "ok": true,
+     "it": 88
+    }
+   },
+   "status": "ok",
+   "t_total": 18.81
+  },
+  {
+   "id": "petro-036",
+   "family": "petro",
+   "pair": "std",
+   "N": 25,
+   "draws": 2,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 86,
+   "direct_ok": true,
+   "direct_it": 15,
+   "direct_t": 0.641,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 15,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 15
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 14
+    },
+    "0.001": {
+     "ok": true,
+     "it": 15
+    }
+   },
+   "status": "ok",
+   "t_total": 3.23
+  },
+  {
+   "id": "petro-037",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 28,
+   "direct_ok": true,
+   "direct_it": 62,
+   "direct_t": 2.177,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 62,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 74
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 53
+    },
+    "0.001": {
+     "ok": true,
+     "it": 54
+    }
+   },
+   "status": "ok",
+   "t_total": 9.92
+  },
+  {
+   "id": "petro-038",
+   "family": "petro",
+   "pair": "R+brec",
+   "N": 25,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 283,
+   "direct_ok": false,
+   "direct_it": 43,
+   "direct_t": 2.206,
+   "wrong_solution": true,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 43,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 26
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 56
+    },
+    "0.001": {
+     "ok": false,
+     "it": 59
+    }
+   },
+   "status": "ok",
+   "t_total": 12.94
+  },
+  {
+   "id": "petro-039",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 25,
+   "draws": 1,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 423,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 2.921,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 101,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 48
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 25.33
+  },
+  {
+   "id": "petro-040",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 222,
+   "direct_ok": true,
+   "direct_it": 27,
+   "direct_t": 0.738,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 27,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 31
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 26
+    },
+    "0.001": {
+     "ok": true,
+     "it": 25
+    }
+   },
+   "status": "ok",
+   "t_total": 4.16
+  },
+  {
+   "id": "petro-041",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 30,
+   "draws": 1,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 165,
+   "direct_ok": true,
+   "direct_it": 33,
+   "direct_t": 2.752,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 33,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 35
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 38
+    },
+    "0.001": {
+     "ok": true,
+     "it": 42
+    }
+   },
+   "status": "ok",
+   "t_total": 14.58
+  },
+  {
+   "id": "petro-042",
+   "family": "petro",
+   "pair": "std",
+   "N": 30,
+   "draws": 2,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 166,
+   "direct_ok": true,
+   "direct_it": 55,
+   "direct_t": 3.597,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 55,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 54
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 45
+    },
+    "0.001": {
+     "ok": true,
+     "it": 62
+    }
+   },
+   "status": "ok",
+   "t_total": 17.24
+  },
+  {
+   "id": "petro-043",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 2,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 234,
+   "direct_ok": true,
+   "direct_it": 31,
+   "direct_t": 1.133,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 31,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 29
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 27
+    },
+    "0.001": {
+     "ok": true,
+     "it": 31
+    }
+   },
+   "status": "ok",
+   "t_total": 5.54
+  },
+  {
+   "id": "petro-044",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 15,
+   "draws": 2,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 84,
+   "direct_ok": true,
+   "direct_it": 56,
+   "direct_t": 1.977,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 56,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 46
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 57
+    },
+    "0.001": {
+     "ok": true,
+     "it": 57
+    }
+   },
+   "status": "ok",
+   "t_total": 11.18
+  },
+  {
+   "id": "petro-045",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 30,
+   "draws": 2,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 181,
+   "direct_ok": true,
+   "direct_it": 59,
+   "direct_t": 3.875,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 59,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 58
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 55
+    },
+    "0.001": {
+     "ok": true,
+     "it": 61
+    }
+   },
+   "status": "ok",
+   "t_total": 18.74
+  },
+  {
+   "id": "petro-046",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 631,
+   "direct_ok": true,
+   "direct_it": 81,
+   "direct_t": 6.369,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 81,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 89
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 81
+    },
+    "0.001": {
+     "ok": true,
+     "it": 77
+    }
+   },
+   "status": "ok",
+   "t_total": 33.66
+  },
+  {
+   "id": "petro-047",
+   "family": "petro",
+   "pair": "std",
+   "N": 15,
+   "draws": 0,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 65,
+   "direct_ok": true,
+   "direct_it": 57,
+   "direct_t": 1.138,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 57,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 57
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 49
+    },
+    "0.001": {
+     "ok": true,
+     "it": 62
+    }
+   },
+   "status": "ok",
+   "t_total": 6.05
+  },
+  {
+   "id": "petro-048",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 12,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-049",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 25,
+   "draws": 1,
+   "nC": 7,
+   "ref_method": "draw continuation",
+   "sat0": 247,
+   "direct_ok": true,
+   "direct_it": 55,
+   "direct_t": 2.37,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 55,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 38
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 69
+    },
+    "0.001": {
+     "ok": true,
+     "it": 39
+    }
+   },
+   "status": "ok",
+   "t_total": 13.76
+  },
+  {
+   "id": "petro-050",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 30,
+   "draws": 1,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 276,
+   "direct_ok": true,
+   "direct_it": 29,
+   "direct_t": 2.125,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 29,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 38
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 29
+    },
+    "0.001": {
+     "ok": true,
+     "it": 30
+    }
+   },
+   "status": "ok",
+   "t_total": 11.75
+  },
+  {
+   "id": "petro-051",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 30,
+   "draws": 2,
+   "nC": 7,
+   "ref_method": "draw continuation",
+   "sat0": 283,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.865,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 40,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 19.35
+  },
+  {
+   "id": "petro-052",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 15,
+   "draws": 2,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 72,
+   "direct_ok": false,
+   "direct_it": 44,
+   "direct_t": 1.369,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "draw continuation",
+   "full_it": 88,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 44
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 24
+    },
+    "0.001": {
+     "ok": false,
+     "it": 44
+    }
+   },
+   "status": "ok",
+   "t_total": 7.6
+  },
+  {
+   "id": "petro-053",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 15,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 147,
+   "direct_ok": true,
+   "direct_it": 20,
+   "direct_t": 0.786,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 20,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 22
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 20
+    },
+    "0.001": {
+     "ok": true,
+     "it": 23
+    }
+   },
+   "status": "ok",
+   "t_total": 4.3
+  },
+  {
+   "id": "petro-054",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 25,
+   "draws": 0,
+   "nC": 12,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-055",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 136,
+   "direct_ok": false,
+   "direct_it": 52,
+   "direct_t": 1.039,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 71,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 34
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 50
+    },
+    "0.001": {
+     "ok": true,
+     "it": 26
+    }
+   },
+   "status": "ok",
+   "t_total": 5.6
+  },
+  {
+   "id": "petro-056",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 254,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.349,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 69,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 8.4
+  },
+  {
+   "id": "petro-057",
+   "family": "petro",
+   "pair": "std",
+   "N": 25,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 298,
+   "direct_ok": true,
+   "direct_it": 65,
+   "direct_t": 4.361,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 65,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 51
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 63
+    },
+    "0.001": {
+     "ok": true,
+     "it": 44
+    }
+   },
+   "status": "ok",
+   "t_total": 19.72
+  },
+  {
+   "id": "petro-058",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 15,
+   "draws": 1,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 113,
+   "direct_ok": true,
+   "direct_it": 58,
+   "direct_t": 1.762,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 58,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 47
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 54
+    },
+    "0.001": {
+     "ok": true,
+     "it": 32
+    }
+   },
+   "status": "ok",
+   "t_total": 7.45
+  },
+  {
+   "id": "petro-059",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 20,
+   "draws": 1,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 115,
+   "direct_ok": true,
+   "direct_it": 42,
+   "direct_t": 1.235,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 42,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 50
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 50
+    },
+    "0.001": {
+     "ok": true,
+     "it": 48
+    }
+   },
+   "status": "ok",
+   "t_total": 8.89
+  },
+  {
+   "id": "petro-060",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 74,
+   "direct_ok": true,
+   "direct_it": 37,
+   "direct_t": 1.319,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 37,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 29
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 40
+    },
+    "0.001": {
+     "ok": true,
+     "it": 33
+    }
+   },
+   "status": "ok",
+   "t_total": 6.31
+  },
+  {
+   "id": "petro-061",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 15,
+   "draws": 2,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 106,
+   "direct_ok": false,
+   "direct_it": 25,
+   "direct_t": 1.251,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "draw continuation",
+   "full_it": 78,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 39
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 38
+    },
+    "0.001": {
+     "ok": true,
+     "it": 34
+    }
+   },
+   "status": "ok",
+   "t_total": 11.28
+  },
+  {
+   "id": "petro-062",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 20,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 318,
+   "direct_ok": true,
+   "direct_it": 33,
+   "direct_t": 1.229,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 33,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 32
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 31
+    },
+    "0.001": {
+     "ok": true,
+     "it": 29
+    }
+   },
+   "status": "ok",
+   "t_total": 6.19
+  },
+  {
+   "id": "petro-063",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 20,
+   "draws": 1,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 192,
+   "direct_ok": true,
+   "direct_it": 39,
+   "direct_t": 1.719,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 39,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 39
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 44
+    },
+    "0.001": {
+     "ok": true,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 8.68
+  },
+  {
+   "id": "petro-064",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 230,
+   "direct_ok": true,
+   "direct_it": 57,
+   "direct_t": 3.14,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 57,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 53
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 58
+    },
+    "0.001": {
+     "ok": false,
+     "it": 43
+    }
+   },
+   "status": "ok",
+   "t_total": 15.34
+  },
+  {
+   "id": "petro-065",
+   "family": "petro",
+   "pair": "xD+B",
+   "N": 20,
+   "draws": 0,
+   "nC": 12,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-066",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 20,
+   "draws": 1,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 129,
+   "direct_ok": true,
+   "direct_it": 56,
+   "direct_t": 1.986,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 56,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 56
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 63
+    },
+    "0.001": {
+     "ok": true,
+     "it": 42
+    }
+   },
+   "status": "ok",
+   "t_total": 10.69
+  },
+  {
+   "id": "petro-067",
+   "family": "petro",
+   "pair": "std",
+   "N": 20,
+   "draws": 1,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 143,
+   "direct_ok": true,
+   "direct_it": 40,
+   "direct_t": 1.391,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 40,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 34
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 46
+    },
+    "0.001": {
+     "ok": true,
+     "it": 50
+    }
+   },
+   "status": "ok",
+   "t_total": 6.21
+  },
+  {
+   "id": "petro-068",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 15,
+   "draws": 2,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 25,
+   "direct_ok": true,
+   "direct_it": 52,
+   "direct_t": 1.458,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 52,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 42
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 55
+    },
+    "0.001": {
+     "ok": true,
+     "it": 58
+    }
+   },
+   "status": "ok",
+   "t_total": 7.85
+  },
+  {
+   "id": "petro-069",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 12,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-070",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 20,
+   "draws": 1,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 40,
+   "direct_ok": true,
+   "direct_it": 15,
+   "direct_t": 0.352,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 15,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 16
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 16
+    },
+    "0.001": {
+     "ok": true,
+     "it": 16
+    }
+   },
+   "status": "ok",
+   "t_total": 2.25
+  },
+  {
+   "id": "petro-071",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 20,
+   "draws": 2,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 32,
+   "direct_ok": true,
+   "direct_it": 52,
+   "direct_t": 1.805,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 52,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 54
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 57
+    },
+    "0.001": {
+     "ok": true,
+     "it": 47
+    }
+   },
+   "status": "ok",
+   "t_total": 8.65
+  },
+  {
+   "id": "petro-072",
+   "family": "petro",
+   "pair": "rec+B",
+   "N": 30,
+   "draws": 1,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 183,
+   "direct_ok": true,
+   "direct_it": 48,
+   "direct_t": 2.975,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 48,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 48
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 44
+    },
+    "0.001": {
+     "ok": true,
+     "it": 53
+    }
+   },
+   "status": "ok",
+   "t_total": 12.76
+  },
+  {
+   "id": "petro-073",
+   "family": "petro",
+   "pair": "R+Qr",
+   "N": 25,
+   "draws": 2,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 225,
+   "direct_ok": true,
+   "direct_it": 90,
+   "direct_t": 6.307,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 90,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 85
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 61
+    },
+    "0.001": {
+     "ok": true,
+     "it": 55
+    }
+   },
+   "status": "ok",
+   "t_total": 27.14
+  },
+  {
+   "id": "petro-074",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 30,
+   "draws": 1,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 195,
+   "direct_ok": true,
+   "direct_it": 63,
+   "direct_t": 3.414,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 63,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 65
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 71
+    },
+    "0.001": {
+     "ok": true,
+     "it": 73
+    }
+   },
+   "status": "ok",
+   "t_total": 17.04
+  },
+  {
+   "id": "petro-075",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 20,
+   "draws": 1,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 141,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.333,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 85,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 10.59
+  },
+  {
+   "id": "petro-076",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 15,
+   "draws": 2,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 31,
+   "direct_ok": false,
+   "direct_it": 43,
+   "direct_t": 1.086,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "homotopy",
+   "full_it": 67,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 43
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 43
+    },
+    "0.001": {
+     "ok": false,
+     "it": 43
+    }
+   },
+   "status": "ok",
+   "t_total": 8.3
+  },
+  {
+   "id": "petro-077",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 495,
+   "direct_ok": true,
+   "direct_it": 61,
+   "direct_t": 3.858,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 61,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 57
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 59
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 18.69
+  },
+  {
+   "id": "petro-078",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 5,
+   "ref_method": "newton",
+   "sat0": 237,
+   "direct_ok": true,
+   "direct_it": 109,
+   "direct_t": 3.983,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 109,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 33
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 131
+    },
+    "0.001": {
+     "ok": true,
+     "it": 31
+    }
+   },
+   "status": "ok",
+   "t_total": 15.63
+  },
+  {
+   "id": "petro-079",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 9,
+   "ref_method": "newton",
+   "sat0": 349,
+   "direct_ok": true,
+   "direct_it": 47,
+   "direct_t": 2.104,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 47,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 58
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 61
+    },
+    "0.001": {
+     "ok": true,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 11.8
+  },
+  {
+   "id": "petro-080",
+   "family": "petro",
+   "pair": "R+BR",
+   "N": 15,
+   "draws": 1,
+   "nC": 5,
+   "ref_method": "draw continuation",
+   "sat0": 55,
+   "direct_ok": true,
+   "direct_it": 23,
+   "direct_t": 0.628,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 23,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 23
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 22
+    },
+    "0.001": {
+     "ok": true,
+     "it": 20
+    }
+   },
+   "status": "ok",
+   "t_total": 3.65
+  },
+  {
+   "id": "petro-081",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 15,
+   "draws": 1,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 246,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 1.87,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "draw continuation",
+   "full_it": 85,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 11.17
+  },
+  {
+   "id": "petro-082",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 178,
+   "direct_ok": true,
+   "direct_it": 22,
+   "direct_t": 0.707,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 22,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 25
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 27
+    },
+    "0.001": {
+     "ok": true,
+     "it": 22
+    }
+   },
+   "status": "ok",
+   "t_total": 4.71
+  },
+  {
+   "id": "petro-083",
+   "family": "petro",
+   "pair": "Tst+B",
+   "N": 30,
+   "draws": 0,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 174,
+   "direct_ok": true,
+   "direct_it": 56,
+   "direct_t": 2.784,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 56,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 67
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 36
+    },
+    "0.001": {
+     "ok": true,
+     "it": 59
+    }
+   },
+   "status": "ok",
+   "t_total": 15.7
+  },
+  {
+   "id": "petro-084",
+   "family": "petro",
+   "pair": "std",
+   "N": 25,
+   "draws": 2,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 74,
+   "direct_ok": true,
+   "direct_it": 29,
+   "direct_t": 1.161,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 29,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 26
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 28
+    },
+    "0.001": {
+     "ok": true,
+     "it": 26
+    }
+   },
+   "status": "ok",
+   "t_total": 6.58
+  },
+  {
+   "id": "petro-085",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 25,
+   "draws": 0,
+   "nC": 12,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  },
+  {
+   "id": "petro-086",
+   "family": "petro",
+   "pair": "xD+B",
+   "N": 15,
+   "draws": 0,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 93,
+   "direct_ok": false,
+   "direct_it": 40,
+   "direct_t": 0.801,
+   "wrong_solution": false,
+   "full_ok": false,
+   "full_method": "newton",
+   "full_it": 40,
+   "margin": {
+    "1e-13": {
+     "ok": false,
+     "it": 40
+    },
+    "1e-08": {
+     "ok": false,
+     "it": 40
+    },
+    "0.001": {
+     "ok": false,
+     "it": 40
+    }
+   },
+   "status": "ok",
+   "t_total": 6.95
+  },
+  {
+   "id": "petro-087",
+   "family": "petro",
+   "pair": "D+BR",
+   "N": 30,
+   "draws": 0,
+   "nC": 12,
+   "ref_method": "newton",
+   "sat0": 476,
+   "direct_ok": true,
+   "direct_it": 71,
+   "direct_t": 5.37,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 71,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 76
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 46
+    },
+    "0.001": {
+     "ok": true,
+     "it": 74
+    }
+   },
+   "status": "ok",
+   "t_total": 27.53
+  },
+  {
+   "id": "petro-088",
+   "family": "petro",
+   "pair": "std",
+   "N": 25,
+   "draws": 0,
+   "nC": 7,
+   "ref_method": "newton",
+   "sat0": 233,
+   "direct_ok": true,
+   "direct_it": 57,
+   "direct_t": 2.259,
+   "wrong_solution": false,
+   "full_ok": true,
+   "full_method": "newton",
+   "full_it": 57,
+   "margin": {
+    "1e-13": {
+     "ok": true,
+     "it": 50
+    },
+    "1e-08": {
+     "ok": true,
+     "it": 53
+    },
+    "0.001": {
+     "ok": true,
+     "it": 61
+    }
+   },
+   "status": "ok",
+   "t_total": 11.89
+  },
+  {
+   "id": "petro-089",
+   "family": "petro",
+   "pair": "Qc+B",
+   "N": 25,
+   "draws": 0,
+   "nC": 12,
+   "status": "ref_failed",
+   "error": "reference did not converge"
+  }
+ ]
+}
