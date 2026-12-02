@@ -208,7 +208,7 @@ def component_table(pseudocomponents, *, cp_b1_scale: float = 1e-3, template=Non
 
     Fills what the cubic EOS and the enthalpy need: MM, Tc, Pc, Vc, w, Z_RA and the ideal-gas Cp polynomial of the
     Kesler-Lee correlation (exactly quadratic in T, converted to J/(mol K)) valid for 100 to 2500 K. The enthalpy of
-    formation is zero, which is consistent for any process without reactions. Everything else (liquid properties,
+    formation and of Gibbs energy of formation are zero (consistent for any process without reactions) and ``n_gas_el`` is 1, so the formation entropy term vanishes and the entropies are finite. Everything else (liquid properties,
     transport) is left empty: the equilibrium and enthalpy calculations do not use it. Component names are the
     pseudocomponent names without spaces ('NBP59C'); ``Stream`` compares them in lower case.
 
@@ -230,9 +230,20 @@ def component_table(pseudocomponents, *, cp_b1_scale: float = 1e-3, template=Non
         row.update({'Component': p.name.replace(' ', ''), 'CoolProp_fluid': '', 'MM': p.MW, 'Tc (K)': p.Tc,
                     'Pc (bar)': p.Pc, 'Vc (cm3/mol)': p.Vc * 1000.0, 'w': p.omega, 'Z_RA': p.Zc,
                     'A_Cp_Gas': c0, 'B_Cp_Gas': c1, 'C_Cp_Gas': c2, 'Tmin_Cp_Gas': 100.0, 'Tmax_Cp_Gas': 2500.0,
-                    'hf_298_k': 0.0, 'gf_298_k': 0.0})
-        for letter in 'DEFG':
-            if f'{letter}_Cp_Gas' in row:
-                row[f'{letter}_Cp_Gas'] = 0.0
+                    'hf_298_k': 0.0, 'gf_298_k': 0.0, 'n_gas_el': 1.0})
+        for c in cols:                         # higher-order coefficients of the ideal-gas Cp polynomial (D, E, ... of
+            if c.endswith('_Cp_Gas') and len(c) == 8 and c[0] not in 'ABC':   # however many the database has)
+                row[c] = 0.0
         rows.append(row)
-    return pd.DataFrame(rows)[cols]
+    # a column name that the template does not have would be dropped silently and its values (for instance the
+    # enthalpy of formation) would come out empty, which turns every enthalpy into nan
+    need = ['Component', 'MM', 'Tc (K)', 'Pc (bar)', 'Vc (cm3/mol)', 'w', 'Z_RA', 'A_Cp_Gas', 'B_Cp_Gas', 'C_Cp_Gas',
+            'hf_298_k', 'gf_298_k']
+    missing = [k for k in need if k not in cols]
+    if missing:
+        raise KeyError(f"the component table template lacks the columns {missing}; columns found: {cols}")
+    table = pd.DataFrame(rows)[cols]
+    bad = [k for k in need[1:] if not np.isfinite(table[k].to_numpy(dtype=float)).all()]
+    if bad:
+        raise ValueError(f"non-finite values in the pseudocomponent table columns {bad}")
+    return table

@@ -577,8 +577,47 @@ def test_tray_temperature_specification(feed, kw):
     assert abs(r.D + r.B - 100.0) < 1e-6 and abs(r.energy_balance_error_kW) < 1e-4
 
 
-def test_stage_temperature_outside_the_boiling_range_is_rejected(feed):
-    with pytest.raises(ValueError, match='outside the pure-component boiling points'):
-        RigorousColumn(30, 15, P0, stage_temperature=(1, 340.0), bottoms_flow=50.0).solve(feed)
-    with pytest.raises(ValueError, match='outside the pure-component boiling points'):
+def test_stage_temperature_outside_the_boiling_range(feed):
+    # above the heaviest boiling point nothing can reach it: error
+    with pytest.raises(ValueError, match='above the boiling point of the heaviest'):
         RigorousColumn(30, 15, P0, stage_temperature=(30, 390.0), reflux_ratio=3.0).solve(feed)
+    # below the lightest one only a minimum-boiling azeotrope can: warning, not an error
+    with pytest.warns(RuntimeWarning, match='below the boiling point of the lightest'):
+        RigorousColumn(30, 15, P0, stage_temperature=(1, 340.0), bottoms_flow=50.0)._prepare(feed)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# robustness of the initial estimate (found with benchmarks/column_bench.py)
+# ----------------------------------------------------------------------------------------------------------------
+def _polar_feed(database):
+    from thermo_sim import METHODS
+    return Stream('feed', fm=None, comp_mass=None, fn=0.1,
+                  comp_mol={'acetone': 0.25, 'methanol': 0.25, 'ethanol': 0.25, 'water': 0.25}, V_frac=0.0, T=340.0,
+                  P=P0, Tref=298.15, Pref=1.01325, psat_factor=None, gamma=None, component_data=database, kij=None,
+                  method=METHODS['PR'], emit_warnings=False)
+
+
+@pytest.mark.parametrize('x_water', [0.6, 0.9, 0.997])
+def test_initial_bubble_point_of_water_rich_liquids(database, x_water):
+    """The general saturation solver finds no bubble point for water-rich liquids with PR; the estimate must."""
+    col = RigorousColumn(20, 10, P0, reflux_ratio=3.0, bottoms_flow=5.0)
+    col._prepare(_polar_feed(database))
+    names = list(col.th.names)
+    x = np.full(4, (1.0 - x_water) / 3.0)
+    x[names.index('water')] = x_water
+    for T0 in (185.0, 340.0, 600.0):                      # also from a bad neighbouring-stage temperature
+        T, y = col._bubble(P0, x, T0)
+        assert 300.0 < T < 400.0
+        assert y.shape == (4,) and np.all(np.isfinite(y)) and y.sum() == pytest.approx(1.0)
+
+
+def test_initial_estimate_with_saturated_vapor_feed_is_finite(database, dwsim_method):
+    """A vapor feed with R + 1 close to F / D leaves no vapor in the stripping section at constant molar overflow."""
+    feed = Stream('feed', fm=None, comp_mass=None, fn=0.1, comp_mol={'benzene': 0.5, 'toluene': 0.5}, V_frac=1.0,
+                  T=380.0, P=P0, Tref=298.15, Pref=1.01325, psat_factor=None, gamma=None, component_data=database,
+                  kij=None, method=dwsim_method, emit_warnings=False)
+    col = RigorousColumn(20, 10, P0, reflux_ratio=1.0, bottoms_flow=50.0)
+    col._prepare(feed)
+    u = col._initial()
+    assert np.all(np.isfinite(u))
+    assert np.all(np.isfinite(col._residual(u, col._thermo_all(u))))

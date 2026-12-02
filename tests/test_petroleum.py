@@ -269,3 +269,111 @@ def test_column_pseudocomponents_flows_compositions_and_k_values(column_result):
     assert r.V[1:] == pytest.approx(Vc.sum(axis=1)[1:], rel=2e-4)
     assert r.x == pytest.approx(np.asarray(COL['x']), abs=3e-4)
     assert r.y[1:] == pytest.approx(np.asarray(COL['y'])[1:], abs=3e-4)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# The same column with two liquid side draws (kerosene on stage 6, diesel on stage 11)
+# ----------------------------------------------------------------------------------------------------------------
+SIDE = json.loads((Path(__file__).resolve().parent.parent / 'reference_data' / 'dwsim'
+                   / 'rigorous_column_pseudocomponents_side_draws.json').read_text())
+
+
+@pytest.fixture(scope='module')
+def side_result(cuts):
+    from thermo_sim.unitops.column import RigorousColumn
+    s, _ = _feed_stream(cuts, 1e-4)
+    i = SIDE['inputs']
+    col = RigorousColumn(i['n_stages'], i['feed_stage'], i['P_top_bar'], reflux_ratio=i['reflux_ratio'],
+                         bottoms_flow=i['bottoms_mol_s'], pressure_drop=i['pressure_drop_bar'],
+                         side_draws=[tuple(d) for d in i['side_draws']], max_iter=300)
+    return col.solve(s)
+
+
+def test_side_draws_converge(side_result):
+    r = side_result
+    assert r.converged
+    assert r.method_used in ('newton', 'draw continuation')   # which one depends on rounding in the initial estimate
+    assert abs(r.energy_balance_error_kW) < 1e-5
+
+
+def test_continuation_in_the_draws_is_reported(cuts, monkeypatch):
+    """When plain Newton fails the continuation is used and the user is told (warning, notes, method_used)."""
+    from thermo_sim.unitops.column import RigorousColumn
+    s, _ = _feed_stream(cuts, 1e-4)
+    i = SIDE['inputs']
+    col = RigorousColumn(i['n_stages'], i['feed_stage'], i['P_top_bar'], reflux_ratio=i['reflux_ratio'],
+                         bottoms_flow=i['bottoms_mol_s'], pressure_drop=i['pressure_drop_bar'],
+                         side_draws=[tuple(d) for d in i['side_draws']], max_iter=300)
+    orig, calls = col._newton, []
+
+    def failing_first(u, quiet=False, tol=None):
+        calls.append(1)
+        out = orig(u, quiet=quiet, tol=tol)
+        return out[:4] + (False,) if len(calls) <= 3 else out      # both starts and the patient pass fail, then the continuation runs
+
+    monkeypatch.setattr(col, '_newton', failing_first)
+    with pytest.warns(RuntimeWarning, match='continuation'):
+        r = col.solve(s)
+    assert r.converged and r.method_used == 'draw continuation'
+    assert any('continuation' in n for n in r.notes)
+    assert r.T - 273.15 == pytest.approx(SIDE['T_C'], abs=0.01)
+
+
+def test_side_draws_profiles_and_duties_against_dwsim(side_result):
+    r = side_result
+    assert r.T - 273.15 == pytest.approx(SIDE['T_C'], abs=0.01)
+    assert r.L == pytest.approx(SIDE['L_total_mol_s'], rel=2e-4)
+    assert r.V[1:] == pytest.approx(SIDE['V_total_mol_s'][1:], rel=2e-4)
+    assert r.Qc_kW == pytest.approx(SIDE['Qc_kW'], rel=1e-4)
+    assert r.Qr_kW == pytest.approx(SIDE['Qr_kW'], rel=1e-4)
+    assert r.x == pytest.approx(np.asarray(SIDE['x']), abs=3e-4)
+    assert r.y[1:] == pytest.approx(np.asarray(SIDE['y'])[1:], abs=3e-4)
+
+
+def test_side_draws_streams(side_result):
+    r = side_result
+    assert len(r.side_streams) == 2 and r.side_draws == [(6, 83.5), (11, 90.3)]
+    for s, (stage, flow) in zip(r.side_streams, r.side_draws):
+        assert float(s.fn) * 1000.0 == pytest.approx(flow)
+        assert float(s.T) == pytest.approx(r.T[stage - 1])
+        assert float(s.P) == pytest.approx(r.P[stage - 1])
+        assert np.asarray(s.z) == pytest.approx(r.x[stage - 1], abs=1e-12)
+    # the products close the mass balance with the feed
+    total = r.D + r.B + sum(f for _, f in r.side_draws)
+    assert total == pytest.approx(355.693, rel=1e-9)
+
+
+@pytest.mark.parametrize('kw', [dict(side_draws=[(1, 10.0)]), dict(side_draws=[(20, 10.0)]), dict(side_draws=[(5, -1.0)]),
+                                dict(side_draws=[(5, 1.0), (5, 2.0)]), dict(side_draws=[5])])
+def test_side_draw_guards(kw):
+    from thermo_sim.unitops.column import RigorousColumn
+    with pytest.raises(ValueError):
+        RigorousColumn(20, 11, 1.5, reflux_ratio=3.0, bottoms_flow=29.0, **kw)
+
+
+def test_component_table_rejects_a_template_without_the_needed_columns(cuts):
+    from thermo_sim.database import load_database
+    from thermo_sim.petroleum import component_table
+    tpl = load_database().rename(columns={'hf_298_k': 'hf_renamed'})
+    with pytest.raises(KeyError, match='hf_298_k'):
+        component_table(cuts, template=tpl)
+
+
+def test_component_table_zeroes_every_higher_order_cp_coefficient(cuts):
+    """A database with more Cp polynomial columns than A..G (here H) must not leave NaN in them."""
+    from thermo_sim.database import load_database
+    from thermo_sim.petroleum import component_table
+    tpl = load_database().copy()
+    tpl['H_Cp_Gas'] = np.nan
+    cols = list(tpl.columns)
+    cols.insert(cols.index('G_Cp_Gas') + 1, cols.pop(cols.index('H_Cp_Gas')))
+    cd = component_table(cuts, cp_b1_scale=1e-4, template=tpl[cols])
+    for letter in 'DEFGH':
+        assert (cd[f'{letter}_Cp_Gas'] == 0.0).all()
+    s, _ = _feed_stream(cuts, 1e-4)
+    from thermo_sim import METHODS, Stream
+    z = {r.Component.lower(): c.mole_fraction for r, c in zip(cd.itertuples(), cuts)}
+    s8 = Stream('feed', fm=None, comp_mass=None, fn=0.355693, comp_mol=z, V_frac=None, T=523.15, P=2.0, Tref=298.15,
+                Pref=1.01325, psat_factor=None, gamma=None, component_data=cd, kij=None,
+                method=METHODS['PR'].but(R=8.314), emit_warnings=False)
+    assert float(s8.props.H_total_mix) == pytest.approx(float(s.props.H_total_mix), rel=1e-12)
