@@ -33,7 +33,8 @@ The pairs D + B and Qc + Qr are rejected (the first fixes one split twice, the s
 Order of attempts in ``solve`` (``method_used`` and ``notes`` say which one worked, and the continuations warn):
 Newton from the initial estimate with the composition profile through the feed composition; Newton from the
 product-to-product profile; one patient Newton pass (long stall window, small damping floor); with side draws a
-continuation in the draw flows (``_ramp_draws``); with another pair of specifications a continuation from reflux
+continuation in the draw flows (``_ramp_draws``); with reflux ratio + bottoms flow a continuation in the bottoms
+flow from a split for which Newton converges (``_ramp_bottoms``); with another pair of specifications a continuation from reflux
 ratio + bottoms flow to the requested values (``_homotopy``). Convergence means a scaled residual below ``tol``, or
 below 1e-7 when trace flows stop it from going lower (``notes`` says so).
 
@@ -636,6 +637,16 @@ class RigorousColumn:
                 warnings.warn(msg, RuntimeWarning)
             else:
                 warnings.warn("column Newton stalled: the residual stopped decreasing", RuntimeWarning)
+        if not converged and not fallback and self.initial_guess is None:
+            ramp = self._ramp_bottoms()
+            if ramp is not None:
+                u, th, nF, it2, converged = ramp
+                it += it2
+                method = 'bottoms continuation' if method == 'newton' else method + ' + bottoms continuation'
+                msg = ("plain Newton did not converge for this bottoms flow; the solution comes from a continuation "
+                       "in the bottoms flow (from a split for which Newton converges)")
+                notes.append(msg)
+                warnings.warn(msg, RuntimeWarning)
         if not converged and fallback:
             hom = self._homotopy()
             if hom is not None:
@@ -729,6 +740,51 @@ class RigorousColumn:
         finally:
             self.sd, self.Usum, self.spec_r = target, Ut, spec_r
 
+    def _ramp_bottoms(self):
+        """Continuation in the bottoms flow (reflux ratio fixed): find a bottoms flow close to the requested one for
+        which plain Newton converges from the initial estimate (1.5, 2, 0.75 and 0.5 times the requested value), then
+        move it to the requested value with an adaptive step, warm starting each step. A split that asks for much
+        less than the natural cut of a wide-boiling feed (bottoms smaller than its heavy cuts) can be out of reach of
+        Newton from the initial estimate while the solution exists and varies smoothly with the split. Returns
+        (u, th, nF, it, ok) or None."""
+        target = self.spec_r
+        Bt = float(target[1])
+        saved_iter = self.max_iter
+        try:
+            for factor in (1.5, 2.0, 0.75, 0.5):
+                B0 = min(max(Bt * factor, 0.02 * self.F), 0.98 * self.F)
+                if abs(B0 - Bt) < 1e-6 * self.F:
+                    continue
+                self.spec_r = ('bottoms_flow', B0)
+                self.max_iter = min(saved_iter, 100)
+                for profile in ('feed', 'ends'):
+                    u, th, nF, it, ok = self._newton(self._initial(profile), quiet=True)
+                    if ok:
+                        break
+                if ok:
+                    break
+            else:
+                return None
+            self.max_iter = saved_iter
+            a, da = 0.0, 0.5
+            while a < 1.0 - 1e-12:
+                an = min(1.0, a + da)
+                self.spec_r = ('bottoms_flow', B0 + an * (Bt - B0))
+                un, thn, nFn, it2, ok = self._newton(u, quiet=True, tol=self.tol if an >= 1.0 else 1e-6)
+                it += it2
+                if ok:
+                    u, th, nF, a = un, thn, nFn, an
+                    da = min(1.0, 2.0 * da)
+                else:
+                    da *= 0.5
+                    if da < 1.0 / 64.0:
+                        return None
+            return u, th, nF, it, True
+        except Exception:
+            return None
+        finally:
+            self.spec_r, self.max_iter = target, saved_iter
+
     def _homotopy(self):
         """Continuation in the specifications, started from either initial profile (see ``_initial``)."""
         for profile in ('feed', 'ends'):
@@ -757,8 +813,11 @@ class RigorousColumn:
                     Bm = self.F - Dm
             self.spec_c, self.spec_r = ('reflux_ratio', R0), ('bottoms_flow', Bm)
             u, th, nF, it, ok = self._newton(u, quiet=True)
-            if not ok:
-                return None
+            if not ok:                      # the easy column itself can be out of reach: continuation in the bottoms flow
+                ramp = self._ramp_bottoms()
+                if ramp is None:
+                    return None
+                u, th, nF, it, ok = ramp
             c0 = self._spec_value(u, th, target_c[0])
             r0 = self._spec_value(u, th, target_r[0])
             a, da = 0.0, 0.5

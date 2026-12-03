@@ -46,6 +46,7 @@ Columns of the report:
 `results/baseline.json`: before any change (the 37 cases whose reference did not converge are explained below).
 `results/after_fixes.json`: after four fixes found by looking at those 37 cases.
 `results/robust_v1.json`: after the changes of the initial estimate described at the end (two starts, a patient pass).
+`results/robust_v3.json`: the same plus the continuation in the bottoms flow.
 
 ```
 baseline
@@ -112,3 +113,26 @@ Result: columns without a reference solution 24 to 3 (`petro-000`, `petro-006`, 
 simulator), columns solved with the fallbacks 164 to 184, none lost. The plain-Newton rate with other specifications moves
 by a few cases in both directions (gains 6, loses 12): it measures one start only, and the 12 are recovered by the second start or the
 continuations. Of the 18 columns that `solve()` does not reproduce, 15 converge to another root of the same equations.
+
+## Continuation in the bottoms flow (robust_v3)
+
+The three columns without a reference (`petro-000`, `petro-006`, `petro-089`) are real solutions that Newton does not find
+from the initial estimate. With the six pseudocomponents of the DWSIM 10.3.0 assistant (feed flash 267.018 C, the same as thermo-sim),
+petro-006 converges with 30 mol/s of bottoms and not with 20, and DWSIM does not converge any of the five specifications tried
+(reflux ratio 1.5, 3 and 5 with 20 mol/s, 1.5 with 10 and with 30 mol/s) in 200 iterations, even with a tolerance of 1e-3. Moving the bottoms
+flow from 30 to 20 mol/s in steps of 1 mol/s keeps Newton at 7 to 31 iterations per step, with smooth duties and temperatures (no fold):
+the solution exists. `solve()` now does that automatically (`method_used = 'bottoms continuation'`, with a warning).
+
+The easy column that starts the homotopy for other pairs of specifications uses the same continuation when Newton cannot solve it.
+
+Result: columns without a reference 3 to 0, columns solved with the fallbacks 184 of 202 to 187 of 204 (92 %), none lost; the
+three new columns pose D + boil-up ratio, stage temperature and condenser duty with bottoms flow, and are solved by the homotopy.
+Of the 17 columns that `solve()` still does not reproduce, 14 converge to another root of the same equations.
+`dwsim_petro006.py` runs the case with the DWSIM table.
+
+DWSIM does not solve this column with the six pseudocomponents (Naphtali-Sandholm and two Wang-Henke variants, reflux ratio 1.5 to 10,
+bottoms 10 to 41.7 mol/s, tolerance 1e-3, thermo-sim profiles as initial estimates; the final objective function is 1e16 to 1e17), so
+the columns of this family are not compared profile by profile. What is compared, in `tests/test_column.py` against
+`reference_data/dwsim/petro006_properties.json`, are the properties the column depends on: the feed flash (267.018 C, 67333.9 kJ/kmol:
+thermo-sim 267.026 C, 67335.9), the bubble points of the distillate and bottoms (108.313 and 330.726 C: 108.313 and 330.729) and the
+enthalpy of liquid and vapor at both (differences of 0.2 to 4.7 kJ/kmol in values of -19019 to 249147, at most 0.01 %).

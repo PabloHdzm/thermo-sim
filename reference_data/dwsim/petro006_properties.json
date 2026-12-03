@@ -1,0 +1,147 @@
+{
+ "source": "DWSIM 10.3.0, Peng-Robinson, petroleum assistant, TBP curve of petro-006 of the column benchmark (benchmarks/column_bench.py), cut points 30, 121, 212, 303, 394, 485 C; methods Riazi-Daubert (Tc, Pc), Lee-Kesler (acentric factor), Riazi-Al-Sahhaf (SG), Riazi (MW)",
+ "pseudocomponents": {
+  "columns": [
+   "name",
+   "mole_fraction",
+   "NBP_C",
+   "SG",
+   "MW",
+   "Tc_C",
+   "Pc_bar",
+   "acentric_factor"
+  ],
+  "rows": [
+   [
+    "C_3650_NBP_75",
+    0.341347,
+    75.5,
+    0.713583,
+    89.1547,
+    253.34,
+    33.0992,
+    0.26428
+   ],
+   [
+    "C_3650_NBP_166",
+    0.24211,
+    166.5,
+    0.780753,
+    137.53,
+    354.771,
+    24.5632,
+    0.385745
+   ],
+   [
+    "C_3650_NBP_257",
+    0.176303,
+    257.5,
+    0.830894,
+    200.993,
+    447.069,
+    18.3767,
+    0.523631
+   ],
+   [
+    "C_3650_NBP_348",
+    0.130067,
+    348.5,
+    0.870699,
+    285.494,
+    532.445,
+    13.9771,
+    0.683435
+   ],
+   [
+    "C_3650_NBP_439",
+    0.0967197,
+    439.5,
+    0.90391,
+    398.571,
+    612.445,
+    10.8299,
+    0.873864
+   ],
+   [
+    "C_3650_NBP_492",
+    0.0134532,
+    492.5,
+    0.921208,
+    481.369,
+    657.077,
+    9.41905,
+    1.00396
+   ]
+  ]
+ },
+ "feed_flash": {
+  "P_bar": 1.5,
+  "vapor_fraction": 0.7,
+  "T_C": 267.018,
+  "molar_enthalpy_kJ_per_kmol": 67333.9,
+  "molar_entropy_kJ_per_kmol_K": 186.631
+ },
+ "streams": [
+  {
+   "name": "distillate liquid",
+   "P_bar": 1.5,
+   "vapor_fraction": 0.0,
+   "x": [
+    0.585501,
+    0.414499,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_C": 108.313,
+   "H_kJ_per_kmol": -19019.4
+  },
+  {
+   "name": "distillate vapor",
+   "P_bar": 1.5,
+   "vapor_fraction": 1.0,
+   "x": [
+    0.585501,
+    0.414499,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_C": null,
+   "H_kJ_per_kmol": 23164.9
+  },
+  {
+   "name": "bottoms liquid",
+   "P_bar": 1.8,
+   "vapor_fraction": 0.0,
+   "x": [
+    0,
+    0.001096,
+    0.422788,
+    0.311913,
+    0.231941,
+    0.032261
+   ],
+   "T_C": 330.726,
+   "H_kJ_per_kmol": 126568.0
+  },
+  {
+   "name": "bottoms vapor",
+   "P_bar": 1.8,
+   "vapor_fraction": 1.0,
+   "x": [
+    0,
+    0.001096,
+    0.422788,
+    0.311913,
+    0.231941,
+    0.032261
+   ],
+   "T_C": null,
+   "H_kJ_per_kmol": 249147.0
+  }
+ ],
+ "column": "DCOL-1 with these cuts (25 stages, feed stage 11, P top 1.5 bar, total pressure drop 0.3 bar, total condenser) did not converge in DWSIM for reflux ratio 1.5, 3, 5, 10 with bottoms 10, 20, 30, 41.7 mol/s (Naphtali-Sandholm, Wang-Henke, modified Wang-Henke; tolerance 1e-3 and 1e-5; with the thermo-sim profiles as initial estimates); the final objective function was 1e16 to 1e17. thermo-sim converges for all of them, so this file stores only properties."
+}

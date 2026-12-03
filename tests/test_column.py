@@ -621,3 +621,57 @@ def test_initial_estimate_with_saturated_vapor_feed_is_finite(database, dwsim_me
     u = col._initial()
     assert np.all(np.isfinite(u))
     assert np.all(np.isfinite(col._residual(u, col._thermo_all(u))))
+
+
+def _petro006_feed():
+    """Feed of petro-006 with the six pseudocomponents of the DWSIM 10.3.0 petroleum assistant (reference_data/dwsim/
+    petro006_properties.json): 100 mol/s, 70 % vapor at 1.5 bar. Returns the stream, the component table and the data."""
+    from thermo_sim.petroleum import Pseudocomponent, component_table, critical_volume, zc_from_omega
+    ref = json.loads((Path(__file__).resolve().parents[1] / 'reference_data' / 'dwsim' /
+                      'petro006_properties.json').read_text())
+    K = 273.15
+    cuts = []
+    for name, x, tb, sg, mw, tc, pc, w in ref['pseudocomponents']['rows']:
+        zc = float(zc_from_omega(w))
+        cuts.append(Pseudocomponent(name, tb + K, sg, mw, tc + K, pc, w, zc,
+                                    float(critical_volume(tc + K, pc * 1e5, zc)), 0.0, 0.0, x))
+    table = component_table(cuts, cp_b1_scale=1e-4)
+    names = [r.Component.lower() for r in table.itertuples()]
+
+    def stream(x, vf, P):
+        return Stream('s', fm=None, comp_mass=None, fn=0.1, comp_mol=dict(zip(names, map(float, x))), V_frac=vf,
+                      T=450.0, P=P, Tref=298.15, Pref=1.01325, psat_factor=None, gamma=None, component_data=table,
+                      kij=None, method=METHODS['PR'], emit_warnings=False)
+    return stream, [c.mole_fraction for c in cuts], ref
+
+
+def test_petroleum_pseudocomponent_properties_match_dwsim():
+    """Feed flash and enthalpies of liquid and vapor at the distillate (108 to 152 C) and bottoms (331 to 416 C)
+    conditions of a column of the six DWSIM pseudocomponents agree with DWSIM 10.3.0 (relative 1e-4 or better)."""
+    stream, z, ref = _petro006_feed()
+    f = stream(z, ref['feed_flash']['vapor_fraction'], ref['feed_flash']['P_bar'])
+    assert f.T - 273.15 == pytest.approx(ref['feed_flash']['T_C'], abs=0.02)
+    assert f._props.H_total_mix == pytest.approx(ref['feed_flash']['molar_enthalpy_kJ_per_kmol'], rel=1e-4)
+    for st in ref['streams']:
+        s = stream(st['x'], st['vapor_fraction'], st['P_bar'])
+        if st['T_C'] is not None:
+            assert s.T - 273.15 == pytest.approx(st['T_C'], abs=0.01), st['name']
+        assert s._props.H_total_mix == pytest.approx(st['H_kJ_per_kmol'], rel=1e-4, abs=5.0), st['name']
+
+
+def test_bottoms_continuation_for_a_split_far_from_the_natural_cut():
+    """Six DWSIM 10.3.0 pseudocomponents (petro-006 of the benchmark, TBP 30-500 C): with 20 mol/s of bottoms, less than
+    the heavy cuts hold, plain Newton from the initial estimate fails (so does DWSIM, in 200 iterations) while the
+    solution exists: it is found by moving the bottoms flow from 30 mol/s, where Newton converges, down to 20."""
+    stream, z, _ = _petro006_feed()
+    feed = stream(z, 0.7, 1.5)
+    assert feed.T == pytest.approx(540.18, abs=0.05)                 # DWSIM: 267.018 C
+    col = RigorousColumn(25, 11, 1.5, reflux_ratio=1.5, bottoms_flow=30.0, pressure_drop=0.3)
+    assert col.solve(feed).method_used == 'newton'                    # the neighbouring split is easy
+    col = RigorousColumn(25, 11, 1.5, reflux_ratio=1.5, bottoms_flow=20.0, pressure_drop=0.3)
+    with pytest.warns(RuntimeWarning, match='continuation in the bottoms flow'):
+        r = col.solve(feed)
+    assert r.converged and r.residual < 1e-8 and 'bottoms continuation' in r.method_used
+    assert r.B == pytest.approx(20.0) and r.D == pytest.approx(80.0)
+    assert abs(r.energy_balance_error_kW) < 1e-4
+    assert r.Qc_kW == pytest.approx(15842.0, rel=2e-4) and r.Qr_kW == pytest.approx(12829.0, rel=2e-4)

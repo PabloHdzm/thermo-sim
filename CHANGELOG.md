@@ -41,6 +41,23 @@ All notable changes to this project are listed here. The format follows
   1e-5, flows within 5e-5, mole fractions within 2.1e-4), with their tests.
 
 ### Changed
+- Rigorous column initial estimate (checked against DWSIM profiles of two polar columns, which are roots of the
+  same equations): the bubble point of the estimate no longer accepts spurious roots of the saturation solver, there are
+  two composition profiles (through the feed composition, and from product to product) tried in sequence, a patient
+  Newton pass handles columns that creep towards the solution, and both continuations start from either profile.
+  Columns of the benchmark without a solution go from 24 to 3 and those solved from 164 to 184, none lost.
+  `stage_temperature` below the lightest boiling point is now a warning (azeotropes), not an error.
+- Rigorous column: continuation in the bottoms flow (`method_used = 'bottoms continuation'`, with a `RuntimeWarning`) when
+  plain Newton fails with reflux ratio + bottoms flow. A bottoms flow smaller than the heavy cuts of a wide-boiling feed
+  (petro-006 with 20 mol/s, six DWSIM pseudocomponents) is out of reach of Newton from the initial estimate, and of the DWSIM
+  solver in 200 iterations, while the solution exists and varies smoothly with the split (found from 30 mol/s down to 20).
+  The three benchmark columns that had no solution now have one (also with other pairs of specifications: the same
+  continuation starts the homotopy), so every generated column has a reference. Solved with the fallbacks: 184 to 187 of 204, none lost.
+- Reference data and test for the properties of six DWSIM 10.3.0 petroleum pseudocomponents (feed flash, bubble points and
+  liquid and vapor enthalpies at the conditions of a 25-stage column, up to 416 C): they agree within 0.01 %. DWSIM does not
+  converge the column itself for any of the specifications tried, so the profiles are not compared.
+- `benchmarks/column_bench.py` skips columns that are infeasible by mass balance (vapor feed with (R + 1) D not above the
+  vapor fed) and sets one BLAS thread per process.
 - Rigorous column robustness, found with the benchmark (24 more of 210 generated columns now have a solution): the
   bubble point of the initial estimate starts from Wilson's K-values and never fails (the general saturation
   solver finds no bubble point for water-rich liquids with PR), the flows of the estimate stay positive (a saturated
