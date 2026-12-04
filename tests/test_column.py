@@ -14,6 +14,7 @@ What is checked
 DWSIM prints the reboiler duty as a negative number; thermo-sim reports positive heat added.
 """
 import json
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -669,6 +670,24 @@ def test_bottoms_continuation_for_a_split_far_from_the_natural_cut():
     col = RigorousColumn(25, 11, 1.5, reflux_ratio=1.5, bottoms_flow=30.0, pressure_drop=0.3)
     assert col.solve(feed).method_used == 'newton'                    # the neighbouring split is easy
     col = RigorousColumn(25, 11, 1.5, reflux_ratio=1.5, bottoms_flow=20.0, pressure_drop=0.3)
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        r0 = col.solve(feed)                                              # whichever path solves it on this platform
+    print('bottoms 20 mol/s solved by', r0.method_used, 'in', r0.iterations, 'iterations;', r0.notes)    # pytest -rP
+    assert r0.converged and r0.residual < 1e-8 and r0.B == pytest.approx(20.0)
+    assert abs(r0.energy_balance_error_kW) < 1e-4
+    assert r0.Qc_kW == pytest.approx(15842.0, rel=2e-4) and r0.Qr_kW == pytest.approx(12829.0, rel=2e-4)
+    # which attempt solves the column (second start, patient pass) depends on the BLAS build; to test the continuation
+    # itself the first three Newton calls (two starts and the patient pass of solve()) are made to fail, as in the draw
+    # continuation test; if solve() gets another attempt before the continuation, raise the 3
+    col = RigorousColumn(25, 11, 1.5, reflux_ratio=1.5, bottoms_flow=20.0, pressure_drop=0.3)
+    orig, calls = col._newton, []
+
+    def failing_first(u, quiet=False, tol=None):
+        calls.append(1)
+        out = orig(u, quiet=quiet, tol=tol)
+        return out[:4] + (False,) if len(calls) <= 3 else out
+    col._newton = failing_first
     with pytest.warns(RuntimeWarning, match='continuation in the bottoms flow'):
         r = col.solve(feed)
     assert r.converged and r.residual < 1e-8 and 'bottoms continuation' in r.method_used
